@@ -1,0 +1,116 @@
+/* ====================================
+   Simple Professional Stats Design
+   احترافي - بسيط - نظيف
+   ==================================== */
+
+/* Simple Stats Grid */
+.simple-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+/* Simple Stat Card */
+.simple-stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.simple-stat-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Icon Circle */
+.stat-icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.stat-icon-circle.blue {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.stat-icon-circle.green {
+    background: #f0fdf4;
+    color: #10b981;
+}
+
+.stat-icon-circle.purple {
+    background: #faf5ff;
+    color: #8b5cf6;
+}
+
+.stat-icon-circle.orange {
+    background: #fffbeb;
+    color: #f59e0b;
+}
+
+/* Stat Details */
+.stat-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.stat-title {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .simple-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .simple-stat-card {
+        padding: 16px;
+        gap: 12px;
+    }
+    
+    .stat-icon-circle {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .stat-number {
+        font-size: 24px;
+    }
+    
+    .stat-title {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .simple-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول الموظف - مستشفى بلسمر العام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #059669, #10b981);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .logo i {
+            font-size: 50px;
+            color: white;
+        }
+
+        h1 {
+            color: #059669;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        label {
+            display: block;
+            color: #059669;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Cairo', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        /* أيقونات اللغة والنمط الداكن */
+        .settings-buttons {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .settings-buttons button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            padding: 0;
+        }
+
+        .settings-buttons button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* النمط الداكن */
+        body.dark-mode {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+        }
+
+        body.dark-mode .container {
+            background: #1e293b;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        body.dark-mode h1 {
+            color: #10b981;
+        }
+
+        body.dark-mode .subtitle {
+            color: #94a3b8;
+        }
+
+        body.dark-mode label {
+            color: #10b981;
+        }
+
+        body.dark-mode input {
+            background: #334155;
+            border-color: #475569;
+            color: white;
+        }
+
+        body.dark-mode input::placeholder {
+            color: #94a3b8;
+        }
+
+        body.dark-mode input:focus {
+            border-color: #10b981;
+        }
+
+        body.dark-mode .back-link a {
+            color: #10b981;
+        }
+
+        body.dark-mode .back-link a:hover {
+            color: #34d399;
+        }
+
+        body.dark-mode .settings-buttons button {
+            border-color: rgba(16, 185, 129, 0.5);
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        body.dark-mode .settings-buttons button:hover {
+            background: rgba(16, 185, 129, 0.3);
+        }
+
+        @media (max-width: 480px) {
+            .settings-buttons {
+                top: 10px;
+                left: 10px;
+                gap: 8px;
+            }
+
+            .settings-buttons button {
+                width: 45px;
+                height: 45px;
+                font-size: 18px;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .logo i {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- أيقونات اللغة والنمط الداكن -->
+    <div class="settings-buttons">
+        <button id="language-toggle" onclick="toggleLanguage()" title="تغيير اللغة / Change Language">
+            <i class="fas fa-language"></i>
+        </button>
+        <button id="dark-mode-toggle" onclick="toggleDarkMode()" title="الوضع الداكن / Dark Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <i class="fas fa-user-tie" style="display:none;"></i>
+        </div>
+
+        <h1>دخول الموظف</h1>
+        <p class="subtitle">مستشفى بلسمر العام - تجمع عسير الصحي</p>
+
+        <form id="loginForm" onsubmit="return login(event)">
+            <label>اسم المستخدم:</label>
+            <input type="text" id="username" required placeholder="أدخل اسم المستخدم" autocomplete="username">
+
+            <label>كلمة المرور:</label>
+            <input type="password" id="password" required placeholder="أدخل كلمة المرور" autocomplete="current-password">
+
+            <button type="submit">
+                <i class="fas fa-sign-in-alt" style="margin-left: 8px;"></i>
+                تسجيل الدخول
+            </button>
+            
+            <div class="forgot-password-link" style="text-align: center; margin-top: 1rem;">
+                <a href="forgot-password.html" style="color: #3b82f6; text-decoration: none; font-size: 0.95rem; transition: all 0.3s;">
+                    <i class="fas fa-key"></i> نسيت كلمة المرور؟
+                </a>
+            </div>
+        </form>
+    
+    <!-- تحميل نظام حفظ البيانات على السيرفر -->
+    <script src="js/server-storage.js"></script>
+
+        <div id="message" class="message"></div>
+
+        <div class="back-link">
+            <a href="index.html">
+                <i class="fas fa-arrow-left"></i>
+                العودة للصفحة الرئيسية
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // ==================== النمط الداكن ====================
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+            
+            // تغيير الأيقونة
+            const icon = document.querySelector('#dark-mode-toggle i');
+            icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // تحميل النمط الداكن من localStorage
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('#dark-mode-toggle i').className = 'fas fa-sun';
+        }
+
+        // ==================== تغيير اللغة ====================
+        function toggleLanguage() {
+            const currentLang = document.documentElement.lang;
+            if (currentLang === 'ar') {
+                // التحويل للإنجليزية
+                document.documentElement.lang = 'en';
+                document.documentElement.dir = 'ltr';
+                document.querySelector('h1').textContent = 'Employee Login';
+                document.querySelector('.subtitle').textContent = 'Balasmr General Hospital - Aseer Health Cluster';
+                document.querySelectorAll('label')[0].textContent = 'Username:';
+                document.querySelectorAll('label')[1].textContent = 'Password:';
+                document.querySelector('button[type="submit"]').innerHTML = '<i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>Login';
+                document.querySelector('.back-link a').innerHTML = '<i class="fas fa-arrow-right"></i> Back to Homepage';
+                document.querySelector('#username').placeholder = 'Enter username';
+                document.querySelector('#password').placeholder = 'Enter password';
+                localStorage.setItem('language', 'en');
+            } else {
+                // التحويل للعربية
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+                document.querySelector('h1').textContent = 'دخول الموظف';
+                document.querySelector('.subtitle').textContent = 'مستشفى بلسمر العام - تجمع عسير الصحي';
+                document.querySelectorAll('label')[0].textContent = 'اسم المستخدم:';
+                document.querySelectorAll('label')[1].textContent = 'كلمة المرور:';
+                document.querySelector('button[type="submit"]').innerHTML = '<i class="fas fa-sign-in-alt" style="margin-left: 8px;"></i>تسجيل الدخول';
+                document.querySelector('.back-link a').innerHTML = '<i class="fas fa-arrow-left"></i> العودة للصفحة الرئيسية';
+                document.querySelector('#username').placeholder = 'أدخل اسم المستخدم';
+                document.querySelector('#password').placeholder = 'أدخل كلمة المرور';
+                localStorage.setItem('language', 'ar');
+            }
+        }
+
+        // تحميل اللغة من localStorage
+        if (localStorage.getItem('language') === 'en') {
+            toggleLanguage();
+        }
+
+        // ==================== تسجيل الدخول ====================
+        async function login(event) {
+            event.preventDefault();
+            
+            var username = document.getElementById('username').value.trim();
+            var password = document.getElementById('password').value;
+            var messageDiv = document.getElementById('message');
+            const isEnglish = document.documentElement.lang === 'en';
+            
+            // Clear previous message
+            messageDiv.className = 'message';
+            messageDiv.style.display = 'none';
+            
+            try {
+                // 🌐 محاولة تسجيل الدخول من السيرفر أولاً
+                let user = null;
+                if (typeof ServerStorage !== 'undefined') {
+                    try {
+                        user = await ServerStorage.findUser(username);
+                        console.log('✅ تم العثور على المستخدم من السيرفر');
+                    } catch (e) {
+                        console.log('⚠️ السيرفر غير متاح، استخدام البيانات المحلية');
+                    }
+                }
+                
+                // إذا لم يوجد على السيرفر، استخدم localStorage
+                if (!user) {
+                    const localUsers = JSON.parse(localStorage.getItem('users') || '{}');
+                    if (localUsers[username]) {
+                        user = {
+                            username: username,
+                            password: typeof localUsers[username] === 'string' ? localUsers[username] : localUsers[username].password,
+                            role: 'employee'
+                        };
+                        console.log('✅ تم العثور على المستخدم من localStorage');
+                    }
+                }
+                
+                // إذا لم يوجد أي مستخدم، استخدم الافتراضي
+                if (!user && username === 'employee' && password === '123456') {
+                    user = { username: 'employee', password: '123456', role: 'employee' };
+                    console.log('✅ استخدام المستخدم الافتراضي');
+                }
+                
+                // التحقق من كلمة المرور
+                if (user && user.password === password) {
+                    // Success
+                    messageDiv.className = 'message success';
+                    messageDiv.textContent = isEnglish ? 'Login successful! Redirecting...' : 'تم تسجيل الدخول بنجاح! جاري التحويل...';
+                    messageDiv.style.display = 'block';
+                    
+                    // Save session
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('userRole', 'employee');
+                    sessionStorage.setItem('userName', user.full_name || 'الموظف');
+                    sessionStorage.setItem('userId', user.id || username);
+                    
+                    // Redirect after delay
+                    setTimeout(function() {
+                        window.location.href = 'employee.html';
+                    }, 1500);
+                    
+                    return false;
+                } else {
+                    // Error
+                    messageDiv.className = 'message error';
+                    if (!user) {
+                        messageDiv.textContent = isEnglish ? 'Incorrect username - should be: employee' : 'اسم المستخدم غير صحيح - يجب أن يكون: employee';
+                    } else {
+                        messageDiv.textContent = isEnglish ? 'Incorrect password - default is: 123456' : 'كلمة المرور غير صحيحة - الافتراضية: 123456';
+                    }
+                    messageDiv.style.display = 'block';
+                    
+                    return false;
+                }
+            } catch (error) {
+                console.error('❌ خطأ في تسجيل الدخول:', error);
+                messageDiv.className = 'message error';
+                messageDiv.textContent = isEnglish ? 'Connection error. Using offline mode.' : 'خطأ في الاتصال. استخدام الوضع غير متصل.';
+                messageDiv.style.display = 'block';
+                
+                // تسجيل دخول محلي للحساب الافتراضي
+                if (username === 'employee' && password === '123456') {
+                    setTimeout(function() {
+                        sessionStorage.setItem('isLoggedIn', 'true');
+                        sessionStorage.setItem('userRole', 'employee');
+                        sessionStorage.setItem('userName', 'الموظف');
+                        window.location.href = 'employee.html';
+                    }, 1500);
+                }
+                
+                return false;
+            }
+        }
+
+        // Check if already logged in
+        if (sessionStorage.getItem('isLoggedIn') === 'true' && sessionStorage.getItem('userRole') === 'employee') {
+            window.location.href = 'employee.html';
+        }
+    </script>
+</body>
+</html>

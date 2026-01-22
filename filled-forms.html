@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النماذج المعبأة - مستشفى بلسمر العام</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #0ea5e9;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --navy-blue: #1e40af;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f7fafc 0%, #e2e8f0 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --bg-color: #1a202c;
+            --card-bg: #2d3748;
+            --text-color: #e2e8f0;
+            --border-color: #4a5568;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            padding: 8px;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-header:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        /* Filters Section */
+        .filters-section {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        /* Statistics Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            background: linear-gradient(135deg, rgba(112, 26, 48, 0.05) 0%, rgba(136, 19, 55, 0.05) 100%);
+        }
+        
+        .stat-card:active {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .stat-card.active {
+            border: 2px solid var(--primary-color);
+            background: linear-gradient(135deg, rgba(112, 26, 48, 0.1) 0%, rgba(136, 19, 55, 0.1) 100%);
+        }
+
+        .stat-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card .label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Forms Table */
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h3 {
+            font-size: 1.25rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f7fafc;
+        }
+
+        thead th {
+            padding: 1rem;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-color);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        tbody td {
+            padding: 1rem;
+            text-align: right;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-monthly {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .badge-quarterly {
+            background: #feebc8;
+            color: #c05621;
+        }
+
+        .badge-semi-annual {
+            background: #d6bcfa;
+            color: #553c9a;
+        }
+
+        .badge-annual {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-view {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #3182ce;
+        }
+
+        .btn-download {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-download:hover {
+            background: #38a169;
+        }
+
+        .btn-delete {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #e53e3e;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #a0aec0;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pagination button {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination button.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            thead th,
+            tbody td {
+                padding: 0.5rem;
+            }
+        }
+        
+        /* Toast Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="images/logo.jpg" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+                <div class="header-title">
+                    <h1><i class="fas fa-folder-open"></i> النماذج المعبأة</h1>
+                    <p>مستشفى بلسمر العام</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-header" title="العودة للصفحة الرئيسية" onclick="window.location.href='custom-forms.html'">
+                    <i class="fas fa-home"></i>
+                </button>
+                <button id="dark-mode-toggle" class="btn-header" title="الوضع الداكن" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="language-toggle" class="btn-header" title="تغيير اللغة" onclick="toggleLanguage()">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button class="btn-header" title="تسجيل الخروج" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h2>📂 النماذج المعبأة</h2>
+            <p>عرض وإدارة جميع النماذج التي تمت تعبئتها من قبل الموظفين</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card" onclick="filterByType('all')" style="cursor: pointer;" title="اضغط لعرض جميع النماذج">
+                <div class="icon">📊</div>
+                <div class="value" id="total-forms">0</div>
+                <div class="label">إجمالي النماذج</div>
+            </div>
+            <div class="stat-card" onclick="filterByType('monthly')" style="cursor: pointer;" title="اضغط لعرض النماذج الشهرية">
+                <div class="icon">📅</div>
+                <div class="value" id="monthly-forms">0</div>
+                <div class="label">نماذج شهرية</div>
+            </div>
+            <div class="stat-card" onclick="filterByType('quarterly')" style="cursor: pointer;" title="اضغط لعرض النماذج الربع سنوية">
+                <div class="icon">📈</div>
+                <div class="value" id="quarterly-forms">0</div>
+                <div class="label">نماذج ربع سنوية</div>
+            </div>
+            <div class="stat-card" onclick="showUsersModal()" style="cursor: pointer;" title="اضغط لعرض قائمة المستخدمين">
+                <div class="icon">👥</div>
+                <div class="value" id="unique-users">0</div>
+                <div class="label">عدد المستخدمين</div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar"></i> الشهر</label>
+                    <select id="filter-month">
+                        <option value="">جميع الأشهر</option>
+                        <option value="01">يناير</option>
+                        <option value="02">فبراير</option>
+                        <option value="03">مارس</option>
+                        <option value="04">أبريل</option>
+                        <option value="05">مايو</option>
+                        <option value="06">يونيو</option>
+                        <option value="07">يوليو</option>
+                        <option value="08">أغسطس</option>
+                        <option value="09">سبتمبر</option>
+                        <option value="10">أكتوبر</option>
+                        <option value="11">نوفمبر</option>
+                        <option value="12">ديسمبر</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar-alt"></i> السنة</label>
+                    <select id="filter-year">
+                        <option value="">جميع السنوات</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fas fa-user"></i> اسم المستخدم الوزاري</label>
+                    <input type="text" id="filter-username" placeholder="ابحث عن اسم المستخدم...">
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fas fa-sync"></i> التكرار</label>
+                    <select id="filter-frequency">
+                        <option value="">جميع الأنواع</option>
+                        <option value="monthly">شهري</option>
+                        <option value="quarterly">ربع سنوي</option>
+                        <option value="semi-annual">نصف سنوي</option>
+                        <option value="annual">سنوي</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="filter-actions">
+                <button class="btn btn-primary" onclick="applyFilters()">
+                    <i class="fas fa-filter"></i> تطبيق الفلاتر
+                </button>
+                <button class="btn btn-secondary" onclick="resetFilters()">
+                    <i class="fas fa-redo"></i> إعادة تعيين
+                </button>
+                <button class="btn btn-secondary" onclick="exportToExcel()">
+                    <i class="fas fa-file-excel"></i> تصدير Excel
+                </button>
+            </div>
+        </div>
+
+        <!-- Forms Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <h3><i class="fas fa-list"></i> قائمة النماذج المعبأة</h3>
+                <span id="showing-count">عرض: 0 من 0</span>
+            </div>
+
+            <div id="table-wrapper">
+                <table id="forms-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>اسم النموذج</th>
+                            <th>اسم المستخدم الوزاري</th>
+                            <th>الشهر</th>
+                            <th>السنة</th>
+                            <th>التكرار</th>
+                            <th>تاريخ التعبئة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forms-tbody">
+                        <tr>
+                            <td colspan="8">
+                                <div class="empty-state">
+                                    <i class="fas fa-inbox"></i>
+                                    <h3>لا توجد نماذج معبأة</h3>
+                                    <p>لم يتم تعبئة أي نماذج حتى الآن</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination-container">
+                <!-- Pagination buttons will be generated here -->
+            </div>
+        </div>
+    </main>
+
+    <script>
+        console.log('🚀 بدء تحميل صفحة النماذج المعبأة');
+
+        // Initialize
+        let currentPage = 1;
+        let itemsPerPage = 10;
+        let allFilledForms = [];
+        let filteredForms = [];
+        let currentLang = document.documentElement.lang || 'ar';
+
+        // Month names
+        const monthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        // Frequency labels
+        const frequencyLabelsAr = {
+            'monthly': 'شهري',
+            'quarterly': 'ربع سنوي',
+            'semi-annual': 'نصف سنوي',
+            'annual': 'سنوي',
+            'custom': 'مخصص'
+        };
+
+        const frequencyLabelsEn = {
+            'monthly': 'Monthly',
+            'quarterly': 'Quarterly',
+            'semi-annual': 'Semi-Annual',
+            'annual': 'Annual',
+            'custom': 'Custom'
+        };
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📄 DOM تم تحميل الصفحة بالكامل');
+            
+            loadDarkMode();
+            populateYearFilter();
+            loadFilledForms();
+        });
+
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+            
+            const icon = document.querySelector('#dark-mode-toggle i');
+            icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        function loadDarkMode() {
+            const darkMode = localStorage.getItem('darkMode');
+            if (darkMode === 'enabled') {
+                document.body.classList.add('dark-mode');
+                const icon = document.querySelector('#dark-mode-toggle i');
+                if (icon) icon.className = 'fas fa-sun';
+            }
+        }
+
+        // Language Toggle
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update text content
+            translatePage();
+            
+            // Re-render table
+            renderTable();
+        }
+
+        function translatePage() {
+            console.log('🌐 تبديل اللغة إلى:', currentLang);
+            
+            if (currentLang === 'ar') {
+                // Arabic
+                document.querySelector('.page-title h2').textContent = '📂 النماذج المعبأة';
+                document.querySelector('.page-title p').textContent = 'عرض وإدارة جميع النماذج التي تمت تعبئتها من قبل الموظفين';
+                
+                // Stats
+                document.querySelectorAll('.stat-card .label')[0].textContent = 'إجمالي النماذج';
+                document.querySelectorAll('.stat-card .label')[1].textContent = 'نماذج شهرية';
+                document.querySelectorAll('.stat-card .label')[2].textContent = 'نماذج ربع سنوية';
+                document.querySelectorAll('.stat-card .label')[3].textContent = 'عدد المستخدمين';
+                
+                // Filters
+                document.querySelector('label[for="filter-month"]').textContent = 'الشهر:';
+                document.querySelector('label[for="filter-year"]').textContent = 'السنة:';
+                document.querySelector('label[for="filter-username"]').textContent = 'اسم المستخدم:';
+                document.querySelector('label[for="filter-frequency"]').textContent = 'التكرار:';
+                
+                // Buttons
+                document.querySelector('.btn-primary').innerHTML = '<i class="fas fa-filter"></i> تطبيق الفلتر';
+                document.querySelector('.btn-secondary').innerHTML = '<i class="fas fa-redo"></i> إعادة تعيين';
+                document.querySelector('.export-btn').innerHTML = '<i class="fas fa-file-excel"></i> تصدير إلى Excel';
+                
+                // Table headers
+                const headers = document.querySelectorAll('thead th');
+                headers[0].textContent = '#';
+                headers[1].textContent = 'اسم النموذج';
+                headers[2].textContent = 'المستخدم الوزاري';
+                headers[3].textContent = 'الشهر';
+                headers[4].textContent = 'السنة';
+                headers[5].textContent = 'التكرار';
+                headers[6].textContent = 'تاريخ التعبئة';
+                headers[7].textContent = 'الإجراءات';
+                
+            } else {
+                // English
+                document.querySelector('.page-title h2').textContent = '📂 Filled Forms';
+                document.querySelector('.page-title p').textContent = 'View and manage all forms filled by employees';
+                
+                // Stats
+                document.querySelectorAll('.stat-card .label')[0].textContent = 'Total Forms';
+                document.querySelectorAll('.stat-card .label')[1].textContent = 'Monthly Forms';
+                document.querySelectorAll('.stat-card .label')[2].textContent = 'Quarterly Forms';
+                document.querySelectorAll('.stat-card .label')[3].textContent = 'Unique Users';
+                
+                // Filters
+                document.querySelector('label[for="filter-month"]').textContent = 'Month:';
+                document.querySelector('label[for="filter-year"]').textContent = 'Year:';
+                document.querySelector('label[for="filter-username"]').textContent = 'Username:';
+                document.querySelector('label[for="filter-frequency"]').textContent = 'Frequency:';
+                
+                // Buttons
+                document.querySelector('.btn-primary').innerHTML = '<i class="fas fa-filter"></i> Apply Filter';
+                document.querySelector('.btn-secondary').innerHTML = '<i class="fas fa-redo"></i> Reset';
+                document.querySelector('.export-btn').innerHTML = '<i class="fas fa-file-excel"></i> Export to Excel';
+                
+                // Table headers
+                const headers = document.querySelectorAll('thead th');
+                headers[0].textContent = '#';
+                headers[1].textContent = 'Form Name';
+                headers[2].textContent = 'Ministerial User';
+                headers[3].textContent = 'Month';
+                headers[4].textContent = 'Year';
+                headers[5].textContent = 'Frequency';
+                headers[6].textContent = 'Fill Date';
+                headers[7].textContent = 'Actions';
+            }
+        }
+
+        // Populate year filter
+        function populateYearFilter() {
+            const yearSelect = document.getElementById('filter-year');
+            const currentYear = new Date().getFullYear();
+            
+            // من السنة الحالية حتى 10 سنوات قادمة فقط
+            for (let year = currentYear + 10; year >= currentYear; year--) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearSelect.appendChild(option);
+            }
+        }
+
+        // Load filled forms from localStorage
+        function loadFilledForms() {
+            console.log('📥 تحميل النماذج المعبأة...');
+            
+            try {
+                // Get filled forms from localStorage
+                const storedForms = localStorage.getItem('FILLED_FORMS');
+                if (storedForms) {
+                    allFilledForms = JSON.parse(storedForms);
+                    console.log(`✅ تم تحميل ${allFilledForms.length} نموذج معبأ`);
+                } else {
+                    allFilledForms = [];
+                    console.log('ℹ️ لا توجد نماذج معبأة في التخزين المحلي');
+                }
+                
+                // Apply filters and render
+                filteredForms = [...allFilledForms];
+                updateStatistics();
+                renderTable();
+                
+            } catch (error) {
+                console.error('❌ خطأ في تحميل النماذج:', error);
+                allFilledForms = [];
+                filteredForms = [];
+                renderTable();
+            }
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            const totalForms = filteredForms.length;
+            const monthlyForms = filteredForms.filter(f => f.frequency === 'monthly').length;
+            const quarterlyForms = filteredForms.filter(f => f.frequency === 'quarterly').length;
+            const uniqueUsers = new Set(filteredForms.map(f => f.ministerialUsername)).size;
+
+            document.getElementById('total-forms').textContent = totalForms;
+            document.getElementById('monthly-forms').textContent = monthlyForms;
+            document.getElementById('quarterly-forms').textContent = quarterlyForms;
+            document.getElementById('unique-users').textContent = uniqueUsers;
+        }
+
+        // Apply filters
+        function applyFilters() {
+            console.log('🔍 تطبيق الفلاتر...');
+            
+            const filterMonth = document.getElementById('filter-month').value;
+            const filterYear = document.getElementById('filter-year').value;
+            const filterUsername = document.getElementById('filter-username').value.toLowerCase().trim();
+            const filterFrequency = document.getElementById('filter-frequency').value;
+
+            filteredForms = allFilledForms.filter(form => {
+                // Month filter
+                if (filterMonth && form.month !== filterMonth) return false;
+                
+                // Year filter
+                if (filterYear && form.year !== filterYear) return false;
+                
+                // Username filter
+                if (filterUsername && !form.ministerialUsername.toLowerCase().includes(filterUsername)) return false;
+                
+                // Frequency filter
+                if (filterFrequency && form.frequency !== filterFrequency) return false;
+                
+                return true;
+            });
+
+            console.log(`✅ تمت الفلترة: ${filteredForms.length} من ${allFilledForms.length}`);
+            
+            currentPage = 1;
+            updateStatistics();
+            renderTable();
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('filter-month').value = '';
+            document.getElementById('filter-year').value = '';
+            document.getElementById('filter-username').value = '';
+            document.getElementById('filter-frequency').value = '';
+            
+            filteredForms = [...allFilledForms];
+            currentPage = 1;
+            updateStatistics();
+            renderTable();
+            
+            // إزالة active class من جميع البطاقات
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.classList.remove('active');
+            });
+        }
+        
+        // Filter by type (عند الضغط على البطاقات)
+        function filterByType(type) {
+            console.log('🎯 فلترة حسب النوع:', type);
+            
+            // إزالة active class من جميع البطاقات
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Reset all filters first
+            document.getElementById('filter-month').value = '';
+            document.getElementById('filter-year').value = '';
+            document.getElementById('filter-username').value = '';
+            
+            if (type === 'all') {
+                // Show all forms
+                document.getElementById('filter-frequency').value = '';
+                filteredForms = [...allFilledForms];
+                // Add active to first card
+                document.querySelectorAll('.stat-card')[0].classList.add('active');
+            } else if (type === 'monthly') {
+                // Show only monthly forms
+                document.getElementById('filter-frequency').value = 'monthly';
+                filteredForms = allFilledForms.filter(f => f.frequency === 'monthly');
+                // Add active to second card
+                document.querySelectorAll('.stat-card')[1].classList.add('active');
+            } else if (type === 'quarterly') {
+                // Show only quarterly forms
+                document.getElementById('filter-frequency').value = 'quarterly';
+                filteredForms = allFilledForms.filter(f => f.frequency === 'quarterly');
+                // Add active to third card
+                document.querySelectorAll('.stat-card')[2].classList.add('active');
+            }
+            
+            currentPage = 1;
+            updateStatistics();
+            renderTable();
+            
+            // Scroll to table
+            document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Show success message
+            const message = currentLang === 'ar' 
+                ? `✅ تم عرض ${filteredForms.length} ${type === 'monthly' ? 'نموذج شهري' : type === 'quarterly' ? 'نموذج ربع سنوي' : 'نموذج'}`
+                : `✅ Showing ${filteredForms.length} ${type === 'monthly' ? 'monthly form(s)' : type === 'quarterly' ? 'quarterly form(s)' : 'form(s)'}`;
+            
+            showToast(message, 'success');
+        }
+        
+        // Show users modal
+        function showUsersModal() {
+            console.log('👥 عرض قائمة المستخدمين');
+            
+            // Get unique users
+            const uniqueUsers = [...new Set(allFilledForms.map(f => f.ministerialUsername))];
+            const userStats = uniqueUsers.map(username => {
+                const userForms = allFilledForms.filter(f => f.ministerialUsername === username);
+                return {
+                    username: username,
+                    totalForms: userForms.length,
+                    monthlyForms: userForms.filter(f => f.frequency === 'monthly').length,
+                    quarterlyForms: userForms.filter(f => f.frequency === 'quarterly').length
+                };
+            });
+            
+            // Sort by total forms (descending)
+            userStats.sort((a, b) => b.totalForms - a.totalForms);
+            
+            // Create modal HTML
+            const modalHTML = `
+                <div class="modal active" id="users-modal" style="display: flex;">
+                    <div class="modal-content" style="max-width: 600px; animation: slideDown 0.3s ease;">
+                        <div class="modal-header">
+                            <h3><i class="fas fa-users"></i> ${currentLang === 'ar' ? 'قائمة المستخدمين' : 'Users List'}</h3>
+                            <button class="modal-close" onclick="closeUsersModal()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body" style="max-height: 500px; overflow-y: auto;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead style="background: #f8f9fa; position: sticky; top: 0;">
+                                    <tr>
+                                        <th style="padding: 1rem; text-align: right; border-bottom: 2px solid #e2e8f0;">#</th>
+                                        <th style="padding: 1rem; text-align: right; border-bottom: 2px solid #e2e8f0;">
+                                            ${currentLang === 'ar' ? 'اسم المستخدم' : 'Username'}
+                                        </th>
+                                        <th style="padding: 1rem; text-align: center; border-bottom: 2px solid #e2e8f0;">
+                                            ${currentLang === 'ar' ? 'الإجمالي' : 'Total'}
+                                        </th>
+                                        <th style="padding: 1rem; text-align: center; border-bottom: 2px solid #e2e8f0;">
+                                            ${currentLang === 'ar' ? 'شهري' : 'Monthly'}
+                                        </th>
+                                        <th style="padding: 1rem; text-align: center; border-bottom: 2px solid #e2e8f0;">
+                                            ${currentLang === 'ar' ? 'ربع سنوي' : 'Quarterly'}
+                                        </th>
+                                        <th style="padding: 1rem; text-align: center; border-bottom: 2px solid #e2e8f0;">
+                                            ${currentLang === 'ar' ? 'إجراء' : 'Action'}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${userStats.map((user, index) => `
+                                        <tr style="border-bottom: 1px solid #e2e8f0; transition: background 0.2s;" 
+                                            onmouseover="this.style.background='#f8f9fa'" 
+                                            onmouseout="this.style.background='white'">
+                                            <td style="padding: 1rem;">${index + 1}</td>
+                                            <td style="padding: 1rem;">
+                                                <strong><i class="fas fa-user"></i> ${user.username}</strong>
+                                            </td>
+                                            <td style="padding: 1rem; text-align: center;">
+                                                <span style="background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: bold;">
+                                                    ${user.totalForms}
+                                                </span>
+                                            </td>
+                                            <td style="padding: 1rem; text-align: center;">${user.monthlyForms}</td>
+                                            <td style="padding: 1rem; text-align: center;">${user.quarterlyForms}</td>
+                                            <td style="padding: 1rem; text-align: center;">
+                                                <button class="btn-icon btn-view" 
+                                                    onclick="filterByUser('${user.username}')" 
+                                                    title="${currentLang === 'ar' ? 'عرض نماذج المستخدم' : 'View user forms'}">
+                                                    <i class="fas fa-filter"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <style>
+                    @keyframes slideDown {
+                        from {
+                            opacity: 0;
+                            transform: translateY(-20px);
+                        }
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+                </style>
+            `;
+            
+            // Add modal to body
+            const existingModal = document.getElementById('users-modal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+        
+        // Close users modal
+        function closeUsersModal() {
+            const modal = document.getElementById('users-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                setTimeout(() => modal.remove(), 300);
+            }
+        }
+        
+        // Filter by user
+        function filterByUser(username) {
+            console.log('👤 فلترة حسب المستخدم:', username);
+            
+            // Close modal
+            closeUsersModal();
+            
+            // Reset other filters
+            document.getElementById('filter-month').value = '';
+            document.getElementById('filter-year').value = '';
+            document.getElementById('filter-frequency').value = '';
+            
+            // Set username filter
+            document.getElementById('filter-username').value = username;
+            
+            // Apply filter
+            filteredForms = allFilledForms.filter(f => f.ministerialUsername === username);
+            
+            currentPage = 1;
+            updateStatistics();
+            renderTable();
+            
+            // Add active to fourth card
+            document.querySelectorAll('.stat-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.stat-card')[3].classList.add('active');
+            
+            // Scroll to table
+            document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Show success message
+            const message = currentLang === 'ar' 
+                ? `✅ تم عرض ${filteredForms.length} نموذج للمستخدم: ${username}`
+                : `✅ Showing ${filteredForms.length} form(s) for user: ${username}`;
+            
+            showToast(message, 'success');
+        }
+        
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#10b981' : '#ef4444'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                font-weight: 600;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('forms-tbody');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedForms = filteredForms.slice(start, end);
+
+            if (paginatedForms.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <h3>${currentLang === 'ar' ? 'لا توجد نماذج' : 'No forms found'}</h3>
+                                <p>${currentLang === 'ar' ? 'لم يتم العثور على نماذج مطابقة للفلتر' : 'No forms match the current filter'}</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                renderPagination();
+                return;
+            }
+
+            tbody.innerHTML = paginatedForms.map((form, index) => {
+                const rowNumber = start + index + 1;
+                const monthLabel = currentLang === 'ar' ? monthsAr[parseInt(form.month) - 1] : monthsEn[parseInt(form.month) - 1];
+                const frequencyLabel = currentLang === 'ar' ? frequencyLabelsAr[form.frequency] : frequencyLabelsEn[form.frequency];
+                
+                return `
+                    <tr>
+                        <td>${rowNumber}</td>
+                        <td><strong>${form.formName || 'غير محدد'}</strong></td>
+                        <td><i class="fas fa-user"></i> ${form.ministerialUsername || 'غير محدد'}</td>
+                        <td>${monthLabel || '-'}</td>
+                        <td>${form.year || '-'}</td>
+                        <td><span class="badge badge-${form.frequency}">${frequencyLabel}</span></td>
+                        <td><small>${new Date(form.filledDate).toLocaleDateString('ar-SA')}</small></td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn-icon btn-view" onclick="viewForm('${form.id}')" title="عرض">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon btn-download" onclick="downloadForm('${form.id}')" title="تحميل">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-icon btn-delete" onclick="deleteForm('${form.id}')" title="حذف">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('showing-count').textContent = 
+                `${currentLang === 'ar' ? 'عرض' : 'Showing'}: ${start + 1} - ${Math.min(end, filteredForms.length)} ${currentLang === 'ar' ? 'من' : 'of'} ${filteredForms.length}`;
+
+            renderPagination();
+        }
+
+        // Render pagination
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredForms.length / itemsPerPage);
+            const paginationContainer = document.getElementById('pagination-container');
+
+            if (totalPages <= 1) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+            
+            // Previous button
+            html += `<button ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">
+                <i class="fas fa-chevron-right"></i>
+            </button>`;
+
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+                    html += `<button class="${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+                } else if (i === currentPage - 3 || i === currentPage + 3) {
+                    html += `<span>...</span>`;
+                }
+            }
+
+            // Next button
+            html += `<button ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">
+                <i class="fas fa-chevron-left"></i>
+            </button>`;
+
+            paginationContainer.innerHTML = html;
+        }
+
+        // Change page
+        function changePage(page) {
+            currentPage = page;
+            renderTable();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // View form
+        function viewForm(formId) {
+            const form = allFilledForms.find(f => f.id === formId);
+            if (form) {
+                alert(`📄 عرض النموذج:\n\nاسم النموذج: ${form.formName}\nالمستخدم: ${form.ministerialUsername}\nالشهر: ${form.month}\nالسنة: ${form.year}`);
+                console.log('📄 عرض النموذج:', form);
+            }
+        }
+
+        // Download form
+        function downloadForm(formId) {
+            console.log('═══════════════════════════════════════════');
+            console.log('🔍 محاولة تحميل النموذج');
+            console.log('═══════════════════════════════════════════');
+            console.log('📋 Form ID:', formId);
+            console.log('📊 جميع النماذج المعبأة:', allFilledForms);
+            
+            const form = allFilledForms.find(f => f.id === formId);
+            
+            if (!form) {
+                console.error('❌ النموذج غير موجود في القائمة');
+                alert(currentLang === 'ar' 
+                    ? '❌ النموذج غير موجود!\n\nالرجاء تحديث الصفحة والمحاولة مرة أخرى'
+                    : '❌ Form not found!\n\nPlease refresh the page and try again'
+                );
+                return;
+            }
+            
+            console.log('📄 بيانات النموذج الكاملة:', form);
+            console.log('📁 معلومات الملف:', {
+                id: form.id,
+                formName: form.formName,
+                fileName: form.fileName,
+                fileType: form.fileType,
+                hasFileData: !!form.fileData,
+                hasFilledFileUrl: !!form.filledFileUrl,
+                fileDataLength: form.fileData?.length || 0,
+                filledFileUrlLength: form.filledFileUrl?.length || 0
+            });
+            
+            // Try both fields for compatibility
+            const fileData = form.filledFileUrl || form.fileData;
+            
+            if (!fileData) {
+                console.error('❌ لا توجد بيانات ملف في النموذج');
+                alert(currentLang === 'ar'
+                    ? '❌ الملف غير متاح للتحميل!\n\nالملف المرفق لهذا النموذج غير موجود أو تالف.\n\nالرجاء الاتصال بالدعم الفني.'
+                    : '❌ File not available for download!\n\nThe attached file is missing or corrupted.\n\nPlease contact technical support.'
+                );
+                return;
+            }
+            
+            try {
+                console.log('📥 بدء عملية التحميل...');
+                console.log('📦 حجم البيانات:', fileData.length, 'حرف');
+                
+                // Create download link
+                const link = document.createElement('a');
+                link.href = fileData;
+                link.download = form.fileName || `${form.formName}_${form.month}_${form.year}.pdf`;
+                link.style.display = 'none';
+                
+                document.body.appendChild(link);
+                link.click();
+                
+                // Remove after delay
+                setTimeout(() => {
+                    document.body.removeChild(link);
+                }, 100);
+                
+                console.log('✅ تم التحميل بنجاح!');
+                console.log('📄 اسم الملف:', link.download);
+                console.log('═══════════════════════════════════════════');
+                
+                alert(currentLang === 'ar'
+                    ? '✅ تم تحميل الملف بنجاح!\n\n📄 اسم الملف: ' + link.download
+                    : '✅ File downloaded successfully!\n\n📄 File name: ' + link.download
+                );
+                
+            } catch (error) {
+                console.error('❌ خطأ في التحميل:', error);
+                console.error('📋 Stack Trace:', error.stack);
+                console.log('═══════════════════════════════════════════');
+                
+                alert(currentLang === 'ar'
+                    ? '❌ حدث خطأ أثناء تحميل الملف!\n\nالخطأ: ' + error.message + '\n\nالرجاء المحاولة مرة أخرى أو الاتصال بالدعم الفني'
+                    : '❌ Error downloading file!\n\nError: ' + error.message + '\n\nPlease try again or contact technical support'
+                );
+            }
+        }
+
+        // Delete form
+        function deleteForm(formId) {
+            if (!confirm('⚠️ هل أنت متأكد من حذف هذا النموذج؟')) {
+                return;
+            }
+
+            allFilledForms = allFilledForms.filter(f => f.id !== formId);
+            localStorage.setItem('FILLED_FORMS', JSON.stringify(allFilledForms));
+            
+            console.log('🗑️ تم حذف النموذج:', formId);
+            loadFilledForms();
+        }
+
+        // Export to Excel
+        function exportToExcel() {
+            if (filteredForms.length === 0) {
+                alert('❌ لا توجد بيانات للتصدير');
+                return;
+            }
+
+            // Simple CSV export (can be enhanced with proper Excel library)
+            let csv = 'اسم النموذج,المستخدم الوزاري,الشهر,السنة,التكرار,تاريخ التعبئة\n';
+            
+            filteredForms.forEach(form => {
+                const monthLabel = monthsAr[parseInt(form.month) - 1];
+                const frequencyLabel = frequencyLabelsAr[form.frequency];
+                csv += `"${form.formName}","${form.ministerialUsername}","${monthLabel}","${form.year}","${frequencyLabel}","${new Date(form.filledDate).toLocaleDateString('ar-SA')}"\n`;
+            });
+
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `filled_forms_${new Date().getTime()}.csv`;
+            link.click();
+
+            console.log('📊 تم تصدير البيانات إلى Excel');
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('هل أنت متأكد من تسجيل الخروج؟')) {
+                localStorage.removeItem('loggedIn');
+                localStorage.removeItem('userRole');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

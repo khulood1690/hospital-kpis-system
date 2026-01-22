@@ -1,0 +1,18 @@
+{
+  "name": "hospital-indicators-system",
+  "version": "33.2.2",
+  "description": "نظام متابعة مؤشرات مستشفى بلسمر العام - Hospital Indicators Tracking System",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Static website - Open index.html in browser'"
+  },
+  "keywords": [
+    "hospital",
+    "indicators",
+    "healthcare",
+    "kpi",
+    "arabic"
+  ],
+  "author": "Balsmer General Hospital",
+  "license": "MIT"
+}

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>تسجيل دخول النماذج المخصصة - مستشفى بلسمر العام</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(to right, #701a30 0%, #881337 50%, #9f1239 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            direction: rtl;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 450px;
+            width: 90%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: linear-gradient(to right, #701a30 0%, #881337 50%, #9f1239 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .login-header img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+        }
+
+        .login-header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .login-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #701a30;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #881337;
+            box-shadow: 0 0 0 4px rgba(136, 19, 55, 0.06);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to right, #701a30 0%, #881337 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(112, 26, 48, 0.18);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .divider::before {
+            right: 0;
+        }
+
+        .divider::after {
+            left: 0;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 1rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .other-roles {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 0.75rem;
+            background: #f3f4f6;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            color: #701a30;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .role-btn:hover {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 2px solid #fca5a5;
+            color: #701a30;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .success-message {
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            color: #16a34a;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .login-container {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .login-header {
+                padding: 1.5rem;
+            }
+
+            .login-header img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .login-header h1 {
+                font-size: 1.6rem;
+            }
+
+            .login-header p {
+                font-size: 0.95rem;
+            }
+
+            .login-body {
+                padding: 1.5rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.25rem;
+            }
+
+            .form-group input {
+                padding: 0.7rem 0.9rem;
+                font-size: 1rem;
+            }
+
+            .btn-login {
+                padding: 0.85rem;
+                font-size: 1rem;
+            }
+
+            .other-roles {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .role-link {
+                flex: 1 1 calc(50% - 0.375rem);
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                width: 100%;
+                border-radius: 15px;
+            }
+
+            .login-header {
+                padding: 1.25rem;
+            }
+
+            .login-header img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .login-header h1 {
+                font-size: 1.3rem;
+            }
+
+            .login-header p {
+                font-size: 0.9rem;
+            }
+
+            .login-body {
+                padding: 1.25rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group input {
+                padding: 0.65rem 0.85rem;
+                font-size: 0.95rem;
+            }
+
+            .btn-login {
+                padding: 0.8rem;
+                font-size: 0.95rem;
+            }
+
+            .other-roles {
+                flex-direction: column;
+            }
+
+            .role-link {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+
+            .error-message {
+                padding: 0.85rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <img src="images/logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/80/1e3a8a/white?text=BGH'">
+            <h1><i class="fas fa-file-alt"></i> النماذج المخصصة</h1>
+            <p>مستشفى بلسمر العام</p>
+        </div>
+
+        <div class="login-body">
+            <div class="error-message" id="error-message">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="error-text">خطأ في تسجيل الدخول</span>
+            </div>
+
+            <div class="success-message" id="success-message">
+                <i class="fas fa-check-circle"></i>
+                <span>تم تسجيل الدخول بنجاح! جاري التحويل...</span>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> اسم المستخدم
+                    </label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        required 
+                        placeholder="أدخل اسم المستخدم"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> كلمة المرور
+                    </label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required 
+                        placeholder="أدخل كلمة المرور"
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                
+                <div class="forgot-password-link" style="text-align: center; margin-top: 1rem;">
+                    <a href="forgot-password.html" style="color: #2563eb; text-decoration: none; font-size: 0.95rem; transition: all 0.3s;">
+                        <i class="fas fa-key"></i> نسيت كلمة المرور؟
+                    </a>
+                </div>
+            </form>
+
+            <div class="divider">
+                <span>أو الدخول بصفة أخرى</span>
+            </div>
+
+            <div class="other-roles">
+                <a href="manager-login.html" class="role-btn">
+                    <i class="fas fa-user-shield"></i> مدير
+                </a>
+                <a href="employee-login.html" class="role-btn">
+                    <i class="fas fa-user"></i> موظف
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات تسجيل الدخول
+        const validCredentials = {
+            username: 'forms',
+            password: '123456'
+        };
+
+        // معالجة النموذج
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('error-message');
+            const successMsg = document.getElementById('success-message');
+
+            // إخفاء الرسائل
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+
+            // التحقق
+            if (username === validCredentials.username && password === validCredentials.password) {
+                // نجح تسجيل الدخول
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userRole', 'forms');
+                sessionStorage.setItem('username', username);
+
+                // عرض رسالة النجاح
+                successMsg.style.display = 'block';
+
+                // التحويل بعد ثانية
+                setTimeout(() => {
+                    window.location.href = 'custom-forms.html';
+                }, 1000);
+            } else {
+                // فشل تسجيل الدخول
+                errorMsg.style.display = 'block';
+                document.getElementById('error-text').textContent = 
+                    'اسم المستخدم أو كلمة المرور غير صحيحة';
+                
+                // هز الرسالة
+                errorMsg.style.animation = 'none';
+                setTimeout(() => {
+                    errorMsg.style.animation = 'shake 0.5s';
+                }, 10);
+            }
+        });
+
+        // مسح الرسائل عند الكتابة
+        document.getElementById('username').addEventListener('input', () => {
+            document.getElementById('error-message').style.display = 'none';
+        });
+
+        document.getElementById('password').addEventListener('input', () => {
+            document.getElementById('error-message').style.display = 'none';
+        });
+    </script>
+    
+    <!-- تحميل نظام حفظ البيانات على السيرفر -->
+    <script src="js/server-storage.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+/**
+ * تصميم احترافي للجدول - Professional Table Design
+ * ألوان هادئة ورسمية مع لمسة من البهجة
+ */
+
+/* ==================== جدول البيانات الاحترافي ==================== */
+
+/* إعادة تعريف ألوان الجدول */
+.table-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    margin-top: 20px;
+}
+
+/* رأس الجدول - ألوان باردة هادئة مع لمسة فرح */
+table thead {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    color: #0c4a6e;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(12, 74, 110, 0.1);
+}
+
+table thead th {
+    padding: 14px 16px;
+    text-align: right;
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    position: relative;
+    border-bottom: 2px solid #7dd3fc;
+}
+
+/* إزالة التأثيرات المبالغ فيها */
+table thead th::after {
+    display: none;
+}
+
+/* صفوف الجدول - تصميم نظيف */
+table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.2s ease;
+}
+
+table tbody tr:nth-child(odd) {
+    background: #f8fafc;
+}
+
+table tbody tr:nth-child(even) {
+    background: #ffffff;
+}
+
+/* تأثير Hover هادئ واحترافي */
+table tbody tr:hover {
+    background: #f0f9ff;
+    box-shadow: inset 0 0 0 1px #bae6fd;
+}
+
+table tbody td {
+    padding: 14px 16px;
+    text-align: right;
+    vertical-align: middle;
+    color: #334155;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+table tbody td:first-child {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+table tbody tr:hover td {
+    color: #0f172a;
+}
+
+/* حالة المؤشر - ألوان هادئة ورسمية */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    animation: none; /* إزالة الأنيميشن المبالغ فيه */
+    box-shadow: none;
+    border: 1px solid;
+    transition: all 0.2s ease;
+}
+
+/* حالة مرسل - أخضر بارد هادئ مع فرح */
+.status-sent {
+    background: #f0fdfa;
+    color: #115e59;
+    border-color: #99f6e4;
+}
+
+.status-sent:hover {
+    background: #ccfbf1;
+}
+
+.status-sent i {
+    color: #14b8a6;
+}
+
+/* حالة قيد الانتظار - أزرق بارد هادئ */
+.status-pending {
+    background: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+}
+
+.status-pending:hover {
+    background: #dbeafe;
+}
+
+.status-pending i {
+    color: #3b82f6;
+}
+
+/* إزالة الأنيميشن المبالغ فيه */
+.status-badge i {
+    animation: none;
+    font-size: 0.9rem;
+}
+
+/* أزرار الإجراءات - ألوان احترافية */
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    border: none;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* إزالة التأثيرات المبالغ فيها */
+.btn-sm::before {
+    display: none;
+}
+
+.btn-sm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-sm:active {
+    transform: translateY(0);
+}
+
+/* زر المعلومات - أزرق بارد هادئ */
+.btn-info {
+    background: #0284c7;
+}
+
+.btn-info:hover {
+    background: #0369a1;
+}
+
+/* زر النجاح - فيروزي بارد */
+.btn-success {
+    background: #14b8a6;
+}
+
+.btn-success:hover {
+    background: #0d9488;
+}
+
+/* زر الخطر - بنفسجي هادئ */
+.btn-danger {
+    background: #a855f7;
+}
+
+.btn-danger:hover {
+    background: #9333ea;
+}
+
+/* رابط الملف - تصميم نظيف */
+.file-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #3b82f6;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.file-link:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.file-link i {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.file-link:hover i {
+    transform: scale(1.1);
+}
+
+/* لا توجد بيانات - تصميم هادئ */
+.no-data {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+}
+
+.no-data i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.no-data p {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* ==================== تحسينات الوضع الداكن ==================== */
+
+body.dark-mode .table-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode table thead {
+    background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+    color: #f1f5f9;
+}
+
+body.dark-mode table thead th {
+    border-bottom-color: #475569;
+}
+
+body.dark-mode table tbody tr {
+    border-bottom-color: #334155;
+}
+
+body.dark-mode table tbody tr:nth-child(odd) {
+    background: #1e293b;
+}
+
+body.dark-mode table tbody tr:nth-child(even) {
+    background: #0f172a;
+}
+
+body.dark-mode table tbody tr:hover {
+    background: #334155;
+    box-shadow: inset 0 0 0 1px #475569;
+}
+
+body.dark-mode table tbody td {
+    color: #cbd5e1;
+}
+
+body.dark-mode table tbody td:first-child {
+    color: #e2e8f0;
+}
+
+body.dark-mode table tbody tr:hover td {
+    color: #f1f5f9;
+}
+
+/* حالات الوضع الداكن */
+body.dark-mode .status-sent {
+    background: #064e3b;
+    color: #86efac;
+    border-color: #065f46;
+}
+
+body.dark-mode .status-pending {
+    background: #7c2d12;
+    color: #fdba74;
+    border-color: #9a3412;
+}
+
+body.dark-mode .file-link {
+    color: #60a5fa;
+}
+
+body.dark-mode .file-link:hover {
+    color: #93c5fd;
+}
+
+body.dark-mode .no-data {
+    color: #64748b;
+}
+
+/* ==================== صف قابل للطي (Expandable Row) ==================== */
+
+.expandable-row {
+    cursor: pointer;
+    position: relative;
+}
+
+.expandable-row::before {
+    content: '▼';
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: #94a3b8;
+    transition: transform 0.3s ease;
+}
+
+.expandable-row.expanded::before {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* صف التفاصيل المخفي */
+.detail-row {
+    display: none;
+    background: #f8fafc;
+}
+
+.detail-row.show {
+    display: table-row;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-row td {
+    padding: 20px !important;
+}
+
+.detail-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.detail-section {
+    margin-bottom: 16px;
+}
+
+.detail-section:last-child {
+    margin-bottom: 0;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #64748b;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.detail-value {
+    color: #1e293b;
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border-right: 3px solid #3b82f6;
+}
+
+/* الوضع الداكن للتفاصيل */
+body.dark-mode .detail-row {
+    background: #0f172a;
+}
+
+body.dark-mode .detail-content {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .detail-label {
+    color: #94a3b8;
+}
+
+body.dark-mode .detail-value {
+    color: #e2e8f0;
+    background: #334155;
+    border-right-color: #60a5fa;
+}
+
+/* ==================== Responsive Design ==================== */
+
+@media (max-width: 768px) {
+    table thead th,
+    table tbody td {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .status-badge {
+        padding: 4px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .btn-sm {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+    
+    .detail-content {
+        padding: 16px;
+    }
+}
+
+/* ==================== أيقونة الطي/الفتح ==================== */
+
+.expand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #0284c7;
+    font-size: 0.7rem;
+    transition: all 0.3s ease;
+    margin-left: 8px;
+}
+
+.expandable-row:hover .expand-icon {
+    background: #bfdbfe;
+    color: #0369a1;
+}
+
+.expandable-row.expanded .expand-icon {
+    background: #0284c7;
+    color: white;
+    transform: rotate(180deg);
+}
+
+body.dark-mode .expand-icon {
+    background: #334155;
+    color: #94a3b8;
+}
+
+body.dark-mode .expandable-row:hover .expand-icon {
+    background: #475569;
+    color: #cbd5e1;
+}
+
+body.dark-mode .expandable-row.expanded .expand-icon {
+    background: #60a5fa;
+    color: #0f172a;
+}

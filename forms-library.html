@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>مكتبة النماذج - مستشفى بلسمر العام</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/manager-styles.css">
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+
+        :root {
+            --primary-color: #701a30;
+            --secondary-color: #881337;
+            --success-color: #1976d2;
+            --danger-color: #9f1239;
+            --warning-color: #f59e0b;
+            --navy-blue: #701a30;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            padding: 8px;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-header:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .page-header h2 {
+            color: var(--navy-blue);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        /* Search and Filter */
+        .search-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .filter-chips {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .chip:hover {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .chip.active {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Library Grid */
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: var(--secondary-color);
+        }
+
+        .template-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-radius: 15px;
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        .template-card h3 {
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .template-card p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .template-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .template-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-monthly {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e40af;
+        }
+
+        .badge-quarterly {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            color: #1e3a8a;
+        }
+
+        .badge-semi-annual {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+        }
+
+        .badge-annual {
+            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+            color: #831843;
+        }
+
+        .badge-custom {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+            color: #581c87;
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #701a30 0%, #881337 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(112, 26, 48, 0.3);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6b7280;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--navy-blue);
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--navy-blue);
+            font-weight: 600;
+        }
+
+        .required {
+            color: var(--danger-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-modal-primary {
+            flex: 1;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-modal-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-modal-secondary {
+            flex: 1;
+            padding: 1rem;
+            background: #f3f4f6;
+            color: #374151;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-modal-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 0.75rem;
+                text-align: center;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .header-title h1 {
+                font-size: 1.2rem;
+            }
+
+            .header-title p {
+                font-size: 0.85rem;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-header {
+                padding: 0.6rem 0.8rem;
+                font-size: 1rem;
+            }
+
+            .main-container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+
+            .page-header {
+                padding: 1.5rem;
+            }
+
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .search-section {
+                padding: 1rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .library-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .template-card {
+                padding: 1rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-width: 100%;
+                margin: 1rem;
+            }
+
+            .modal-header {
+                padding: 1rem;
+            }
+
+            .modal-title {
+                font-size: 1.1rem;
+            }
+
+            .modal-body {
+                padding: 1rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        body.dark-mode .page-header,
+        body.dark-mode .search-section,
+        body.dark-mode .template-card,
+        body.dark-mode .empty-state {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        body.dark-mode .page-header h2,
+        body.dark-mode .template-card h3,
+        body.dark-mode .empty-state h3 {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .page-header p,
+        body.dark-mode .template-card p,
+        body.dark-mode .template-info,
+        body.dark-mode .empty-state p {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .search-input,
+        body.dark-mode .chip {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .modal-content {
+            background: #1e293b;
+        }
+
+        body.dark-mode .form-group label {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea,
+        body.dark-mode .form-group select {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+        
+        /* إصلاح ألوان الـ badges في الوضع الداكن */
+        body.dark-mode .template-badge {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .badge-monthly,
+        body.dark-mode .badge-quarterly,
+        body.dark-mode .badge-semi-annual,
+        body.dark-mode .badge-annual,
+        body.dark-mode .badge-custom {
+            background: linear-gradient(135deg, #334155 0%, #475569 100%) !important;
+            color: #e2e8f0 !important;
+        }
+        
+        /* إصلاح اللون الأخضر - يجب عدم ظهوره أبداً في النمط الداكن */
+        body.dark-mode .template-card p,
+        body.dark-mode .template-info,
+        body.dark-mode .template-info span {
+            color: #94a3b8 !important;
+        }
+        
+        /* إصلاح شامل لأي لون أخضر متبقي */
+        body.dark-mode .template-card h3,
+        body.dark-mode .template-card .template-name,
+        body.dark-mode .chip,
+        body.dark-mode .chip.active {
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .chip {
+            background: #334155 !important;
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .chip.active {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%) !important;
+            color: #e2e8f0 !important;
+        }
+        
+        /* إصلاح الألوان الزرقاء والحمراء - تحويلها إلى رمادي فقط */
+        body.dark-mode .template-icon {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%) !important;
+            color: #94a3b8 !important;
+        }
+        
+        body.dark-mode .btn-primary {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%) !important;
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .btn-primary:hover {
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%) !important;
+        }
+        
+        body.dark-mode .btn-secondary {
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%) !important;
+            color: #e2e8f0 !important;
+        }
+        
+        body.dark-mode .btn-secondary:hover {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Check -->
+    <script>
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+        const userRole = sessionStorage.getItem('userRole');
+        
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'forms-login.html';
+        }
+        
+        if (userRole !== 'forms' && userRole !== 'employee') {
+            window.location.href = 'forms-login.html';
+        }
+    </script>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="images/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+                <div class="header-title">
+                    <h1><i class="fas fa-book"></i> مكتبة النماذج</h1>
+                    <p>مستشفى بلسمر العام</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="back-btn" class="btn-header" title="العودة" onclick="goBack()">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+                <button id="change-password-btn" class="btn-header" title="تغيير كلمة المرور" onclick="window.location.href='change-password.html'">
+                    <i class="fas fa-key"></i>
+                </button>
+                <button id="dark-mode-toggle" class="btn-header" title="الوضع الداكن" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="language-toggle" class="btn-header" title="تغيير اللغة / Change Language" onclick="toggleLanguage()">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button id="logout-btn" class="btn-header" title="تسجيل الخروج" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2>📚 مكتبة النماذج الرسمية</h2>
+            <p>اختر النموذج المطلوب، قم بتحميله وتعبئته، ثم ارفعه</p>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" id="search-input" class="search-input" placeholder="🔍 ابحث عن نموذج...">
+            </div>
+            <div class="filter-chips">
+                <span class="chip active" data-filter="all">
+                    <i class="fas fa-th"></i> الكل
+                </span>
+                <span class="chip" data-filter="monthly">
+                    <i class="fas fa-calendar-alt"></i> شهري
+                </span>
+                <span class="chip" data-filter="quarterly">
+                    <i class="fas fa-calendar-week"></i> ربع سنوي
+                </span>
+                <span class="chip" data-filter="semi-annual">
+                    <i class="fas fa-calendar-check"></i> نصف سنوي
+                </span>
+                <span class="chip" data-filter="annual">
+                    <i class="fas fa-calendar"></i> سنوي
+                </span>
+                <span class="chip" data-filter="custom">
+                    <i class="fas fa-star"></i> مخصص
+                </span>
+            </div>
+        </div>
+
+        <!-- Library Grid -->
+        <div id="library-container" class="library-grid">
+            <!-- Templates will be dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Fill Form Modal -->
+    <div class="modal" id="fill-form-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-edit"></i> تعبئة النموذج</h3>
+                <button class="modal-close" onclick="closeFillModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="fill-form-form" onsubmit="submitFilledForm(event)">
+                    <input type="hidden" id="selected-template-id">
+                    <input type="hidden" id="selected-template-name">
+                    
+                    <div class="form-group">
+                        <label for="fill-period">الفترة <span class="required">*</span></label>
+                        <input type="text" id="fill-period" required placeholder="مثال: يناير 2025">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fill-data">البيانات (اختياري)</label>
+                        <textarea id="fill-data" rows="6" placeholder="أدخل البيانات المطلوبة أو قم برفع ملف..."></textarea>
+                        <small style="display: block; margin-top: 0.5rem; color: #6b7280;">
+                            <i class="fas fa-info-circle"></i> يمكنك إدخال البيانات يدويًا أو رفع الملف المعبأ
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fill-file">رفع الملف المعبأ <span class="required">*</span></label>
+                        <input type="file" id="fill-file" accept=".pdf,.xlsx,.xls,.csv,.doc,.docx,.txt,.zip,.rar,.7z" required>
+                        <small style="display: block; margin-top: 0.5rem; color: #6b7280;">
+                            <i class="fas fa-paperclip"></i> الصيغ المدعومة: PDF, Excel, Word, CSV, TXT, ZIP
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fill-notes">ملاحظات</label>
+                        <textarea id="fill-notes" rows="3" placeholder="ملاحظات إضافية..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-modal-primary">
+                            <i class="fas fa-save"></i> حفظ البيانات
+                        </button>
+                        <button type="button" class="btn-modal-secondary" onclick="closeFillModal()">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/forms-library.js"></script>
+    
+    <!-- تحميل نظام حفظ البيانات على السيرفر -->
+    <script src="js/server-storage.js"></script>
+</body>
+</html>

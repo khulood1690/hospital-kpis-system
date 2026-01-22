@@ -1,0 +1,289 @@
+/* ====================================
+   Departments Details Section
+   Created: 2025-11-30
+   ==================================== */
+
+.departments-details-section {
+    margin-top: 32px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.departments-details-section .section-header {
+    margin-bottom: 24px;
+}
+
+.departments-details-section .section-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+}
+
+.departments-details-section .section-header h3 i {
+    color: #3b82f6;
+}
+
+.departments-details-section .section-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Departments Grid */
+.departments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* Department Card */
+.department-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.department-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Department Header */
+.department-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.department-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.department-info h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+}
+
+.department-info .department-code {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Department Stats */
+.department-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.stat-value.completed {
+    color: #10b981;
+}
+
+.stat-value.pending {
+    color: #f59e0b;
+}
+
+/* Progress Bar */
+.department-progress {
+    margin-top: 16px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.progress-label {
+    font-size: 13px;
+    color: #475569;
+    font-weight: 600;
+}
+
+.progress-percentage {
+    font-size: 14px;
+    font-weight: 700;
+    color: #3b82f6;
+}
+
+.progress-bar-container {
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+    border-radius: 10px;
+    transition: width 1s ease-out;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.progress-bar-fill.high {
+    background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+}
+
+.progress-bar-fill.medium {
+    background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+}
+
+.progress-bar-fill.low {
+    background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+}
+
+/* Period Info */
+.period-info {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.period-label {
+    font-size: 12px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.period-label i {
+    color: #3b82f6;
+}
+
+.period-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* Empty State */
+.departments-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+}
+
+.departments-empty i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.departments-empty p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Dark Mode */
+.dark-mode .department-card {
+    background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .department-header {
+    border-bottom-color: #334155;
+}
+
+.dark-mode .department-info h4 {
+    color: #e2e8f0;
+}
+
+.dark-mode .stat-value {
+    color: #f1f5f9;
+}
+
+.dark-mode .progress-label {
+    color: #cbd5e1;
+}
+
+.dark-mode .period-info {
+    border-top-color: #334155;
+}
+
+.dark-mode .period-label {
+    color: #94a3b8;
+}
+
+.dark-mode .period-value {
+    color: #cbd5e1;
+}
+
+.dark-mode .progress-bar-container {
+    background: #334155;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .departments-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .department-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-value {
+        font-size: 20px;
+    }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

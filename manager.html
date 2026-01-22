@@ -1,0 +1,4064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>لوحة المدير - مستشفى بلسمر العام</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- تحميل البيانات الأولية أولاً (الأقسام والمؤشرات) -->
+    <script src="js/initial-data.js"></script>
+<script src="js/indicators-data.js"></script>
+    
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            // Initialize EmailJS with your User ID
+            emailjs.init({
+              publicKey: "YOUR_PUBLIC_KEY", // المدير يضيف مفتاحه بعد التسجيل في emailjs.com
+            });
+        })();
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --navy-dark: #1e3a5f;
+            --navy-medium: #2a4766;
+            --navy-light: #2d4a6f;
+            --navy-lighter: #3d5a7f;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #06b6d4;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: rgba(30, 58, 138, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            --bg-light: #0f172a;
+            --bg-card: #1e293b;
+            --text-dark: #f1f5f9;
+            --text-light: #cbd5e1;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        /* Header - محسّن للجوال */
+        .header {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-light) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+
+        .header-content {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px;
+            flex-shrink: 0;
+        }
+
+        .header-title {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header-title h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-title p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .user-info-header {
+            display: none; /* مخفي على الجوال */
+        }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.6rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+            touch-action: manipulation;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* تأثير gradient إبداعي للأيقونات */
+        .btn-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .btn-header:hover::before {
+            opacity: 1;
+        }
+        
+        .btn-header:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-header:active {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-1px) scale(0.95);
+        }
+        
+        /* 🎨 تصميم إبداعي ومميز لأيقونات المدير */
+        #add-indicator-btn {
+            position: relative;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: 2px solid rgba(16, 185, 129, 0.5);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        #add-indicator-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        #add-indicator-btn:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+        
+        #add-indicator-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.5),
+                        0 0 0 5px rgba(16, 185, 129, 0.2),
+                        inset 0 0 20px rgba(255, 255, 255, 0.2);
+            border-color: #10b981;
+        }
+        
+        #add-indicator-btn i {
+            position: relative;
+            z-index: 1;
+            animation: rotateIcon 4s ease-in-out infinite;
+        }
+        
+        #assign-employee-btn {
+            position: relative;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border: 2px solid rgba(245, 158, 11, 0.5);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        #assign-employee-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        #assign-employee-btn:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+        
+        #assign-employee-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.5),
+                        0 0 0 5px rgba(245, 158, 11, 0.2),
+                        inset 0 0 20px rgba(255, 255, 255, 0.2);
+            border-color: #f59e0b;
+        }
+        
+        #assign-employee-btn i {
+            position: relative;
+            z-index: 1;
+            animation: bounceIcon 2s ease-in-out infinite;
+        }
+        
+        @keyframes rotateIcon {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-10deg) scale(1.1); }
+            50% { transform: rotate(10deg) scale(1); }
+            75% { transform: rotate(-10deg) scale(1.1); }
+        }
+        
+        @keyframes bounceIcon {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-3px) scale(1.1); }
+        }
+
+        /* Main Content - محسّن للجوال */
+        .main-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .page-title h2 {
+            font-size: 1.5rem;
+            color: var(--navy-dark);
+            margin-bottom: 0.3rem;
+            font-weight: 800;
+        }
+
+        body.dark-mode .page-title h2 {
+            color: var(--text-dark);
+        }
+
+        .page-title p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Statistics Cards - محسّنة للجوال */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 30px var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px var(--shadow);
+            border-color: var(--color-start);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-start), var(--color-end));
+        }
+
+        .stat-card:active {
+            transform: scale(0.98);
+        }
+
+        .stat-card.navy {
+            --color-start: #1e3a8a;
+            --color-end: #3b82f6;
+        }
+
+        .stat-card.success {
+            --color-start: #10b981;
+            --color-end: #34d399;
+        }
+
+        .stat-card.purple {
+            --color-start: #8b5cf6;
+            --color-end: #a78bfa;
+        }
+
+        .stat-card.info {
+            --color-start: #06b6d4;
+            --color-end: #22d3ee;
+        }
+
+        .stat-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: white;
+            background: linear-gradient(135deg, var(--color-start), var(--color-end));
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            animation: pulse-icon 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-start), var(--color-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+        }
+        
+        .stat-description {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 0.25rem;
+            font-weight: 500;
+        }
+
+        /* Action Buttons - محسّنة للجوال */
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 2px 10px var(--shadow);
+            min-height: 60px;
+            touch-action: manipulation;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .action-btn-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            background: var(--color);
+            flex-shrink: 0;
+        }
+
+        .action-btn-text {
+            flex: 1;
+        }
+
+        .action-btn-text h3 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .action-btn-text p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Filters Section - محسّنة للجوال */
+        .filters-section {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 15px var(--shadow);
+        }
+
+        .filters-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            background: var(--bg-card);
+            color: var(--text-dark);
+            transition: var(--transition);
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--navy-light);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .filter-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.85rem 1rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            min-height: 48px;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy-light));
+            color: white;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:active {
+            background: var(--border);
+        }
+
+        /* Data Table - محسّنة للجوال */
+        .table-container {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: 0 2px 15px var(--shadow);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .table-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .table-count {
+            background: var(--navy-light);
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Card View للجوال بدلاً من الجدول */
+        .mobile-cards {
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .mobile-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(59, 130, 246, 0.03) 100%);
+            border-radius: 6px;
+            padding: 0.35rem;
+            border-left: 2px solid var(--navy-light);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+
+        .mobile-card:active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(59, 130, 246, 0.15);
+            border-left-width: 4px;
+        }
+
+        .mobile-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.3rem;
+            gap: 0.25rem;
+        }
+
+        .mobile-card-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .mobile-card-title {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 0.15rem;
+            line-height: 1.2;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        
+        .mobile-card-title i {
+            font-size: 0.55rem;
+            margin-left: 0.15rem;
+        }
+
+        body.dark-mode .mobile-card-title {
+            color: var(--navy-lighter);
+        }
+
+        .mobile-card-subtitle {
+            font-size: 0.58rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .mobile-card-subtitle i {
+            font-size: 0.52rem;
+            margin-left: 0.1rem;
+        }
+
+        .mobile-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 0.3rem;
+            padding: 0.3rem;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 4px;
+        }
+
+        .mobile-card-row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            font-size: 0.6rem;
+            gap: 0.3rem;
+        }
+
+        .mobile-card-row i {
+            font-size: 0.6rem;
+            flex-shrink: 0;
+        }
+        
+        /* Removed - using direct icon styling */
+
+        .mobile-card-value {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 0.62rem;
+        }
+
+        .mobile-card-actions {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.1rem;
+            padding: 0.1rem 0.25rem;
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+            transition: all 0.15s ease;
+            letter-spacing: -0.01em;
+        }
+        
+        .status-badge i {
+            font-size: 0.5rem;
+        }
+        
+        .status-badge:hover {
+            transform: scale(1.03);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            border: 1px solid #fbbf24;
+        }
+
+        .status-approved {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+            border: 1px solid #34d399;
+        }
+
+        .status-rejected {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+
+        .btn-icon {
+            flex: 1;
+            height: 26px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.15rem;
+            font-size: 0.58rem;
+            font-weight: 700;
+            touch-action: manipulation;
+        }
+        
+        .btn-icon i {
+            font-size: 0.52rem;
+        }
+        
+        .btn-icon span {
+            display: none;
+        }
+
+        .btn-view {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .btn-view:active {
+            background: #1e40af;
+            color: white;
+            transform: scale(0.95);
+        }
+
+        .btn-download {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .btn-download:active {
+            background: #065f46;
+            color: white;
+            transform: scale(0.95);
+        }
+
+        .btn-delete {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn-delete:active {
+            background: #991b1b;
+            color: white;
+            transform: scale(0.95);
+        }
+
+        /* Department Accordion Cards - NEW v11.0.0 */
+        .department-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            margin-bottom: 0.5rem;
+        }
+        
+        .department-card.expanded {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .department-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem;
+            cursor: pointer;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            transition: all 0.2s;
+        }
+        
+        .department-header:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+        
+        .department-header:active {
+            transform: scale(0.98);
+        }
+        
+        .department-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+        
+        .department-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .department-details {
+            flex: 1;
+        }
+        
+        .department-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.1rem;
+        }
+        
+        .department-count {
+            font-size: 0.65rem;
+            opacity: 0.9;
+        }
+        
+        .department-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.7rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+        }
+        
+        .department-toggle i {
+            font-size: 0.65rem;
+            transition: transform 0.3s;
+        }
+        
+        .department-card.expanded .department-toggle i {
+            transform: rotate(180deg);
+        }
+        
+        .indicators-list {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: #f8fafc;
+        }
+        
+        .department-card.expanded .indicators-list {
+            max-height: 2000px;
+        }
+        
+        .indicator-item {
+            padding: 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+        }
+        
+        .indicator-item:last-child {
+            border-bottom: none;
+        }
+        
+        .indicator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.3rem;
+        }
+        
+        .indicator-name {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #1e293b;
+            flex: 1;
+        }
+        
+        .indicator-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.1rem;
+            padding: 0.1rem 0.25rem;
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-weight: 600;
+        }
+        
+        .indicator-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 0.3rem;
+            padding: 0.3rem;
+            background: #f8fafc;
+            border-radius: 4px;
+        }
+        
+        .indicator-row {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.6rem;
+        }
+        
+        .indicator-row i {
+            font-size: 0.6rem;
+            flex-shrink: 0;
+        }
+        
+        .indicator-value {
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.62rem;
+        }
+        
+        .indicator-actions {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        /* Desktop Table - مخفي على الجوال */
+        .desktop-table {
+            display: none;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Modal - محسّن للجوال */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: flex-end;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, 
+                var(--bg-card) 0%, 
+                rgba(30, 58, 138, 0.02) 50%, 
+                var(--bg-card) 100%);
+            border-radius: 20px 20px 0 0;
+            padding: 1.5rem;
+            max-width: 100%;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 -10px 40px rgba(30, 58, 138, 0.3),
+                        0 -5px 15px rgba(37, 99, 235, 0.1);
+            animation: modalSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-top: 4px solid var(--navy-light);
+            position: relative;
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                var(--navy-light) 20%, 
+                #3b82f6 40%, 
+                #10b981 60%, 
+                var(--navy-light) 80%, 
+                transparent 100%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, 
+                rgba(30, 58, 138, 0.08) 0%, 
+                rgba(37, 99, 235, 0.05) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(30, 58, 138, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(59, 130, 246, 0.1) 50%, 
+                transparent 100%);
+            transform: translateX(-100%);
+            animation: slideShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes slideShine {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--navy-dark), #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .modal-title i {
+            background: linear-gradient(135deg, var(--navy-light), #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .modal-close {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            border: 2px solid rgba(153, 27, 27, 0.2);
+            min-width: 44px;
+            min-height: 44px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #991b1b;
+            font-size: 1.3rem;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            touch-action: manipulation;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .modal-close::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(153, 27, 27, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s ease, height 0.4s ease;
+        }
+        
+        .modal-close:hover {
+            transform: translateY(-2px) rotate(90deg);
+            box-shadow: 0 8px 20px rgba(153, 27, 27, 0.3);
+        }
+        
+        .modal-close:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .modal-close:active {
+            background: linear-gradient(135deg, #991b1b, #7f1d1d);
+            color: white;
+            transform: scale(0.95) rotate(90deg);
+        }
+        
+        .modal-close i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal-body {
+            color: var(--text-dark);
+        }
+
+        .detail-row {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .detail-label {
+            color: var(--navy-lighter);
+        }
+
+        .detail-value {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            word-break: break-word;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tablet and Desktop */
+        @media (min-width: 640px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .action-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .mobile-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .btn-icon span {
+                display: inline;
+            }
+            
+            .mobile-card-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-card-row {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .main-container {
+                padding: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.5rem;
+            }
+
+            .action-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .user-info-header {
+                display: flex;
+                align-items: center;
+                gap: 0.8rem;
+                background: rgba(255, 255, 255, 0.15);
+                padding: 0.8rem 1.2rem;
+                border-radius: 12px;
+                backdrop-filter: blur(10px);
+            }
+
+            .header-title h1 {
+                font-size: 1.8rem;
+            }
+
+            .header-title p {
+                font-size: 0.95rem;
+            }
+
+            .page-title h2 {
+                font-size: 2.5rem;
+            }
+
+            .page-title p {
+                font-size: 1.1rem;
+            }
+
+            /* عرض الجدول على الشاشات الكبيرة */
+            .mobile-cards {
+                display: none;
+            }
+
+            .desktop-table {
+                display: block;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+                border-radius: 12px;
+                border: 1px solid var(--border);
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: var(--bg-card);
+            }
+
+            thead {
+                background: linear-gradient(135deg, 
+                    rgba(30, 58, 138, 0.95) 0%, 
+                    rgba(37, 99, 235, 0.9) 50%,
+                    rgba(30, 58, 138, 0.95) 100%);
+                color: white;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                box-shadow: 0 2px 8px rgba(30, 58, 138, 0.2);
+            }
+
+            th {
+                padding: 0.25rem 0.35rem;
+                text-align: right;
+                font-weight: 600;
+                font-size: 0.65rem;
+                white-space: nowrap;
+                border-bottom: 2px solid rgba(255,255,255,0.2);
+                letter-spacing: -0.02em;
+            }
+
+            tbody tr {
+                border-bottom: 1px solid var(--border);
+                transition: all 0.15s ease;
+            }
+
+            tbody tr:hover {
+                background: rgba(37, 99, 235, 0.05);
+                transform: scale(1.001);
+            }
+
+            td {
+                padding: 0.25rem 0.35rem;
+                color: var(--text-dark);
+                font-size: 0.65rem;
+                line-height: 1.2;
+                vertical-align: middle;
+                letter-spacing: -0.01em;
+            }
+            
+            /* توزيع Ultra-Compact للأعمدة - أصغر حجم ممكن */
+            th:nth-child(1), td:nth-child(1) { 
+                width: 22px; 
+                text-align: center; 
+                font-weight: 600; 
+                color: var(--navy-light);
+                font-size: 0.6rem;
+            }
+            th:nth-child(2), td:nth-child(2) { 
+                width: 75px; 
+                font-weight: 600; 
+                font-size: 0.64rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            th:nth-child(3), td:nth-child(3) { 
+                max-width: 120px; 
+                font-size: 0.63rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            th:nth-child(4), td:nth-child(4) { 
+                width: 48px; 
+                text-align: center; 
+                font-size: 0.62rem; 
+            }
+            th:nth-child(5), td:nth-child(5) { 
+                width: 90px; 
+                font-size: 0.62rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            th:nth-child(6), td:nth-child(6) { 
+                width: 45px; 
+                text-align: center; 
+                font-size: 0.61rem; 
+                color: var(--text-light); 
+            }
+            th:nth-child(7), td:nth-child(7) { 
+                width: 42px; 
+                text-align: center; 
+            }
+            th:nth-child(8), td:nth-child(8) { 
+                width: 70px; 
+                text-align: center; 
+            }
+
+            .action-btns {
+                display: flex;
+                gap: 0.15rem;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: nowrap;
+            }
+
+            .btn-icon {
+                width: 20px;
+                height: 20px;
+                font-size: 0.58rem;
+                border-radius: 4px;
+                transition: all 0.15s ease;
+                padding: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .btn-icon:hover {
+                transform: scale(1.1);
+                box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            }
+
+            .modal {
+                align-items: center;
+            }
+
+            .modal-content {
+                border-radius: 20px;
+                max-width: 600px;
+                max-height: 80vh;
+                animation: modalSlideIn 0.3s ease;
+            }
+
+            @keyframes modalSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            /* تحسين Tooltips الاحترافية */
+            td[title]:hover {
+                position: relative;
+                background: rgba(37, 99, 235, 0.08);
+                cursor: help;
+            }
+            
+            /* تحسين عرض الجدول */
+            tbody tr:nth-child(even) {
+                background: rgba(249, 250, 251, 0.5);
+            }
+            
+            tbody tr:nth-child(odd) {
+                background: white;
+            }
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--navy-light);
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--navy-light);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* ==================== أنماط النماذج الإبداعية ==================== */
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            background: linear-gradient(135deg, var(--navy-dark), #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            background: var(--bg-card);
+            color: var(--text-dark);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .form-group input[type="text"]:focus,
+        .form-group input[type="date"]:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--navy-light);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1),
+                        0 8px 16px rgba(37, 99, 235, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .form-group input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, 
+                var(--bg-card) 0%, 
+                rgba(16, 185, 129, 0.03) 100%);
+        }
+        
+        .form-group input[type="file"]:hover {
+            border-color: #10b981;
+            background: linear-gradient(135deg, 
+                rgba(16, 185, 129, 0.05) 0%, 
+                rgba(16, 185, 129, 0.1) 100%);
+        }
+        
+        .form-group .required {
+            color: #ef4444;
+            font-weight: 700;
+        }
+        
+        .form-group .help-text {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--border);
+        }
+        
+        .form-actions .btn-primary,
+        .form-actions .btn-secondary {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-actions .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        
+        .form-actions .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .form-actions .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+        }
+        
+        .form-actions .btn-primary:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .form-actions .btn-primary:active {
+            transform: translateY(-1px);
+        }
+        
+        .form-actions .btn-secondary {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            color: #475569;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-actions .btn-secondary:hover {
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .form-actions .btn-secondary:active {
+            transform: translateY(-1px);
+        }
+        
+        .form-actions .btn-primary i,
+        .form-actions .btn-secondary i {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Check -->
+    <script>
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+        const userRole = sessionStorage.getItem('userRole');
+        
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'manager-login.html';
+        }
+        
+        if (userRole !== 'manager') {
+            window.location.href = 'employee-login.html';
+        }
+    </script>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="images/logo.png" alt="شعار المستشفى" class="logo-img" onerror="this.style.display='none'">
+                <div class="header-title">
+                    <h1><i class="fas fa-chart-line"></i> لوحة التحكم</h1>
+                    <p>مستشفى بلسمر العام</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="user-info-header">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="manager-name">المدير</span>
+                </div>
+                <!-- أيقونة إضافة مؤشر جديد -->
+                <button id="add-indicator-btn" class="btn-header" title="إضافة مؤشر جديد" onclick="openAddIndicatorModal()">
+                    <i class="fas fa-plus-circle"></i>
+                </button>
+                <!-- أيقونة تكليف موظف -->
+                <button id="assign-employee-btn" class="btn-header" title="تكليف موظف" onclick="openAssignModal()">
+                    <i class="fas fa-user-plus"></i>
+                </button>
+                <!-- أيقونة تغيير كلمة المرور -->
+                <button id="change-password-btn" class="btn-header" title="تغيير كلمة المرور" onclick="window.location.href='change-password.html'">
+                    <i class="fas fa-key"></i>
+                </button>
+                <!-- أيقونة تغيير اللغة -->
+                <button id="language-toggle" class="btn-header" title="تغيير اللغة / Change Language" onclick="toggleManagerLanguage()">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button id="dark-mode-toggle" class="btn-header" title="التبديل للوضع الداكن" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="logout-btn" class="btn-header" title="تسجيل الخروج" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h2>🎯 لوحة المراقبة</h2>
+            <p>متابعة شاملة لجميع المؤشرات</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card navy" onclick="showCardDetails('all')" title="اضغط لعرض جميع المؤشرات">
+                <div class="stat-card-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="total-indicators">0</div>
+                <div class="stat-label">مجموع المؤشرات</div>
+                <div class="stat-description">إجمالي جميع المؤشرات</div>
+            </div>
+
+            <div class="stat-card success" onclick="showCardDetails('sent')" title="اضغط لعرض المؤشرات المُرسلة">
+                <div class="stat-card-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="sent-indicators">0</div>
+                <div class="stat-label">تم الإرسال</div>
+                <div class="stat-description">عدد المؤشرات المرسلة</div>
+            </div>
+
+            <div class="stat-card purple" onclick="showCardDetails('pending')" title="اضغط لعرض المؤشرات المُعلّقة">
+                <div class="stat-card-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="pending-indicators">0</div>
+                <div class="stat-label">المتبقية</div>
+                <div class="stat-description">عدد المؤشرات غير المرفوعة</div>
+            </div>
+
+            <div class="stat-card info" onclick="setCurrentMonthFilter()" title="اضغط لعرض مؤشرات الشهر الحالي">
+                <div class="stat-card-header">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                </div>
+                <div class="stat-value" id="current-month-indicators">0</div>
+                <div class="stat-label" id="current-month-label">الشهر الحالي</div>
+                <div class="stat-description" id="current-month-desc">مؤشرات هذا الشهر</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button class="action-btn" onclick="refreshData()" style="--color: #10b981;">
+                <div class="action-btn-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <div class="action-btn-text">
+                    <h3>تحديث البيانات</h3>
+                    <p>تحديث العرض والإحصائيات</p>
+                </div>
+            </button>
+
+            <button class="action-btn" onclick="exportData()" style="--color: #06b6d4;">
+                <div class="action-btn-icon">
+                    <i class="fas fa-file-export"></i>
+                </div>
+                <div class="action-btn-text">
+                    <h3>تصدير التقرير</h3>
+                    <p>تصدير جميع البيانات</p>
+                </div>
+            </button>
+
+            <button class="action-btn" onclick="clearAllData()" style="--color: #ef4444;">
+                <div class="action-btn-icon">
+                    <i class="fas fa-trash-alt"></i>
+                </div>
+                <div class="action-btn-text">
+                    <h3>مسح البيانات</h3>
+                    <p>حذف كل المؤشرات</p>
+                </div>
+            </button>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <h3 class="filters-title">
+                <i class="fas fa-filter"></i>
+                البحث والفلترة
+            </h3>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="filter-department">
+                        <i class="fas fa-building"></i> القسم
+                    </label>
+                    <select id="filter-department">
+                        <option value="">جميع الأقسام</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-month">
+                        <i class="fas fa-calendar-alt"></i> الشهر
+                    </label>
+                    <select id="filter-month">
+                        <option value="">جميع الأشهر</option>
+                        <option value="01">يناير</option>
+                        <option value="02">فبراير</option>
+                        <option value="03">مارس</option>
+                        <option value="04">أبريل</option>
+                        <option value="05">مايو</option>
+                        <option value="06">يونيو</option>
+                        <option value="07">يوليو</option>
+                        <option value="08">أغسطس</option>
+                        <option value="09">سبتمبر</option>
+                        <option value="10">أكتوبر</option>
+                        <option value="11">نوفمبر</option>
+                        <option value="12">ديسمبر</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-year">
+                        <i class="fas fa-calendar"></i> السنة
+                    </label>
+                    <select id="filter-year">
+                        <option value="">جميع السنوات</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-status">
+                        <i class="fas fa-tasks"></i> الحالة
+                    </label>
+                    <select id="filter-status">
+                        <option value="">جميع الحالات</option>
+                        <option value="sent">تم الإرسال</option>
+                        <option value="pending">لم يتم الإرسال</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-search">
+                        <i class="fas fa-search"></i> البحث
+                    </label>
+                    <input type="text" id="filter-search" placeholder="ابحث في المؤشرات...">
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="btn btn-primary" onclick="applyFilters()">
+                    <i class="fas fa-check"></i>
+                    تطبيق
+                </button>
+                <button class="btn btn-info" onclick="setCurrentMonthFilter()" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+                    <i class="fas fa-calendar-day"></i>
+                    الشهر الحالي
+                </button>
+                <button class="btn btn-secondary" onclick="resetFilters()">
+                    <i class="fas fa-undo"></i>
+                    إعادة تعيين
+                </button>
+            </div>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <h3 class="table-title">
+                    <i class="fas fa-table"></i>
+                    المؤشرات
+                    <span class="table-count" id="table-count">0</span>
+                </h3>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>جاري التحميل...</p>
+            </div>
+
+            <!-- Mobile Cards View -->
+            <div class="mobile-cards" id="mobile-cards-view">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+
+            <!-- Desktop Table View -->
+            <div class="desktop-table">
+                <div class="table-wrapper">
+                    <table id="indicators-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>القسم</th>
+                                <th>المؤشر</th>
+                                <th>الشهر/السنة</th>
+                                <th>اليوزر الوزاري</th>
+                                <th>تاريخ الإدخال</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="indicators-tbody">
+                            <tr>
+                                <td colspan="8">
+                                    <div class="empty-state">
+                                        <i class="fas fa-inbox"></i>
+                                        <h3>لا توجد بيانات</h3>
+                                        <p>لم يتم إدخال أي مؤشرات بعد</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- View Modal -->
+    <div class="modal" id="view-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-eye"></i> تفاصيل المؤشر</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Indicator Modal -->
+    <div class="modal" id="add-indicator-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-plus-circle"></i> إضافة مؤشر جديد</h3>
+                <button class="modal-close" onclick="closeAddIndicatorModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="add-indicator-form" onsubmit="addNewIndicator(event)">
+                    <div class="form-group">
+                        <label for="new-indicator-name">اسم المؤشر <span class="required">*</span></label>
+                        <input type="text" id="new-indicator-name" required placeholder="مثال: معدل رضا المرضى">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-indicator-info">معلومات إضافية عن المؤشر</label>
+                        <textarea id="new-indicator-info" rows="4" placeholder="أضف معلومات تفصيلية، ملاحظات، أو تعليمات خاصة بهذا المؤشر..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new-indicator-file">إرفاق ملف <span class="required">*</span></label>
+                        <input type="file" id="new-indicator-file" accept="*/*" required style="padding: 12px; border: 2px dashed #10b981; border-radius: 8px; background: #f0fdf4; cursor: pointer;">
+                        <small style="display: block; margin-top: 8px; color: #6c757d;">
+                            <i class="fas fa-info-circle"></i> يمكنك رفع أي نوع من الملفات - الحد الأقصى: <strong>500 ميجابايت</strong>
+                        </small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> حفظ المؤشر
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="closeAddIndicatorModal()">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Assign Employee Modal -->
+    <div class="modal" id="assign-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-user-plus"></i> تكليف موظف بمؤشر</h3>
+                <button class="modal-close" onclick="closeAssignModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="assign-form" onsubmit="assignEmployeeToIndicator(event)">
+                    <div class="form-group">
+                        <label for="assign-indicator-name">اسم المؤشر <span class="required">*</span></label>
+                        <input type="text" id="assign-indicator-name" required placeholder="مثال: معدل رضا المرضى">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assign-indicator-desc">وصف المؤشر</label>
+                        <textarea id="assign-indicator-desc" rows="3" placeholder="أضف وصفاً تفصيلياً للمؤشر (اختياري)..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assign-duration">مدة التكليف <span class="required">*</span></label>
+                        <select id="assign-duration" required>
+                            <option value="">-- اختر مدة التكليف --</option>
+                            <option value="1">شهر واحد</option>
+                            <option value="3">3 أشهر</option>
+                            <option value="6">6 أشهر</option>
+                            <option value="12">سنة كاملة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assign-start-date">تاريخ بدء التكليف <span class="required">*</span></label>
+                        <input type="date" id="assign-start-date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assign-employee-email">بريد الموظف الإلكتروني <span class="required">*</span></label>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input 
+                                type="text" 
+                                id="assign-employee-username" 
+                                required 
+                                placeholder="مثال: ahmed.ali"
+                                style="flex: 1;"
+                            >
+                            <span style="color: var(--text-light); font-weight: 600;">@moh.gov.sa</span>
+                        </div>
+                        <small class="help-text">اكتب اسم المستخدم فقط (سيتم إضافة @moh.gov.sa تلقائياً)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assign-template-file">
+                            <i class="fas fa-file-pdf"></i> إرفاق نموذج المؤشر (اختياري)
+                        </label>
+                        <input type="file" id="assign-template-file" accept=".pdf,.xlsx,.xls,.doc,.docx">
+                        <small class="help-text" style="color: #10b981;">
+                            ✨ <strong>جديد!</strong> يمكنك إرفاق نموذج خاص بالمؤشر (PDF, Excel, Word) وسيظهر للموظف مباشرة
+                        </small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> إرسال التكليف
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="closeAssignModal()">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/translations.js"></script>
+    
+    <!-- JavaScript -->
+    <script>
+// ==================== Global Variables ====================
+let allIndicators = [];
+let filteredIndicators = [];
+
+// ==================== Initialize ====================
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 بدء تهيئة لوحة المدير (محسّنة للجوال)');
+    
+    // Force load initial data first
+    if (typeof loadInitialData === 'function') {
+        loadInitialData();
+        console.log('✅ تم استدعاء loadInitialData()');
+    }
+    
+    // Wait a bit for data to load
+    setTimeout(function() {
+        // Check if initial-data.js is loaded
+        const storedDepartments = localStorage.getItem('departments');
+        const storedIndicators = localStorage.getItem('indicators');
+        
+        if (!storedDepartments || !storedIndicators) {
+            console.error('❌ البيانات الأولية لم يتم تحميلها من initial-data.js');
+            alert('خطأ: لم يتم تحميل البيانات الأولية. يرجى تحديث الصفحة.');
+        } else {
+            console.log('✅ تم تحميل البيانات:', JSON.parse(storedDepartments).length, 'قسم و', JSON.parse(storedIndicators).length, 'مؤشر');
+        }
+        
+        // Load data
+        loadIndicators();
+        
+        // Setup dark mode
+        setupDarkMode();
+        
+        // Setup logout
+        setupLogout();
+        
+        console.log('✅ تم تهيئة لوحة المدير بنجاح');
+    }, 100); // Wait 100ms for localStorage to be ready
+});
+
+// ==================== Load Indicators ====================
+function loadIndicators() {
+    console.log('📥 تحميل المؤشرات من localStorage');
+    
+    // Show loading
+    const loading = document.getElementById('loading');
+    if (loading) loading.classList.add('active');
+    
+    // Ensure initial data is loaded
+    if (typeof loadInitialData === 'function') {
+        loadInitialData();
+        console.log('✅ تم تحميل البيانات الأولية');
+    }
+    
+    // Get submitted indicators from localStorage (data sent by employees)
+    const submittedData = localStorage.getItem('indicators'); // تم التغيير من submittedIndicators إلى indicators
+    const rawIndicators = submittedData ? JSON.parse(submittedData) : [];
+    
+    console.log(`📊 عدد المؤشرات الخام: ${rawIndicators.length}`);
+    
+    // إزالة المؤشرات المكررة بناءً على المفتاح الفريد (department + indicator + month + year + ministerialEmail)
+    const uniqueIndicatorsMap = new Map();
+    rawIndicators.forEach(ind => {
+        const key = `${ind.department}_${ind.indicator}_${ind.month}_${ind.year}_${ind.ministerialEmail || ind.ministerialUsername}`;
+        // الاحتفاظ بأحدث إدخال فقط في حالة التكرار
+        if (!uniqueIndicatorsMap.has(key) || new Date(ind.createdAt) > new Date(uniqueIndicatorsMap.get(key).createdAt)) {
+            uniqueIndicatorsMap.set(key, ind);
+        }
+    });
+    
+    allIndicators = Array.from(uniqueIndicatorsMap.values());
+    
+    console.log(`✅ عدد المؤشرات بعد إزالة التكرار: ${allIndicators.length}`);
+    console.log(`🗑️ تم إزالة ${rawIndicators.length - allIndicators.length} مؤشر مكرر`);
+    
+    // Initialize filtered indicators
+    filteredIndicators = [...allIndicators];
+    
+    // 📅 تفعيل فلتر الشهر الحالي تلقائيًا
+    setCurrentMonthFilter();
+    
+    // Update statistics
+    updateStatistics();
+    
+    // 🔄 التحديث الذكي - عرض توزيع المؤشرات حسب التكرار
+    showFrequencyStatistics();
+    
+    // Render table
+    renderMobileCards();
+    renderDesktopTable();
+    
+    // Populate filters AFTER data is loaded
+    populateFilters();
+    
+    // Hide loading
+    setTimeout(() => {
+        if (loading) loading.classList.remove('active');
+    }, 500);
+}
+
+// ==================== Update Statistics ====================
+function updateStatistics() {
+    // 🎯 حساب عدد المؤشرات الثابت من departmentsData
+    let totalFixedIndicators = 0;
+    if (typeof departmentsData !== 'undefined') {
+        Object.keys(departmentsData).forEach(dept => {
+            totalFixedIndicators += departmentsData[dept].indicators.length;
+        });
+    }
+    
+    // 📊 إجمالي المؤشرات المُدخلة فعليًا
+    const totalIndicators = allIndicators.length;
+    
+    // ✅ المؤشرات المُرسلة (sent/approved)
+    const sentIndicators = allIndicators.filter(ind => ind.status === 'sent' || ind.status === 'approved');
+    const sent = sentIndicators.length;
+    
+    // ⏳ المؤشرات المتبقية (غير المرسلة)
+    const pending = totalFixedIndicators - sent;
+    
+    // 📅 الشهر الحالي - التحديث التلقائي
+    const now = new Date();
+    const currentMonth = (now.getMonth() + 1).toString().padStart(2, '0');
+    const currentYear = now.getFullYear().toString();
+    
+    const monthsAr = {'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل', '05': 'مايو', '06': 'يونيو',
+                      '07': 'يوليو', '08': 'أغسطس', '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'};
+    const monthsEn = {'01': 'January', '02': 'February', '03': 'March', '04': 'April', '05': 'May', '06': 'June',
+                      '07': 'July', '08': 'August', '09': 'September', '10': 'October', '11': 'November', '12': 'December'};
+    
+    const currentLang = document.documentElement.lang || 'ar';
+    const monthName = currentLang === 'ar' ? monthsAr[currentMonth] : monthsEn[currentMonth];
+    
+    // حساب مؤشرات الشهر الحالي (المُرسلة)
+    const currentMonthIndicators = allIndicators.filter(ind => {
+        return ind.month === currentMonth && ind.year === currentYear && (ind.status === 'sent' || ind.status === 'approved');
+    });
+    const currentMonthSent = currentMonthIndicators.length;
+    
+    // حساب مؤشرات الشهر الحالي (المتبقية)
+    const currentMonthPending = totalFixedIndicators - currentMonthSent;
+    
+    // Update DOM
+    document.getElementById('total-indicators').textContent = totalFixedIndicators; // عدد المؤشرات الثابت (79)
+    document.getElementById('sent-indicators').textContent = sent; // المرسلة
+    document.getElementById('pending-indicators').textContent = pending; // المتبقية
+    
+    // تحديث بطاقة الشهر الحالي
+    const monthIndicatorEl = document.getElementById('current-month-indicators');
+    if (monthIndicatorEl) {
+        monthIndicatorEl.textContent = currentMonthSent;
+    }
+    
+    // تحديث عنوان الشهر الحالي تلقائيًا
+    const monthLabel = document.getElementById('current-month-label');
+    const monthDesc = document.getElementById('current-month-desc');
+    if (monthLabel) {
+        monthLabel.textContent = currentLang === 'ar' ? `${monthName} ${currentYear}` : `${monthName} ${currentYear}`;
+    }
+    if (monthDesc) {
+        monthDesc.textContent = currentLang === 'ar' ? `تم إرسال ${currentMonthSent} من ${totalFixedIndicators}` : `${currentMonthSent} of ${totalFixedIndicators} sent`;
+    }
+    
+    console.log(`📈 الإحصاءات المحدّثة:
+    🎯 مجموع المؤشرات (ثابت): ${totalFixedIndicators} مؤشر
+    📊 إجمالي الإدخالات: ${totalIndicators} إدخال
+    ✅ تم الإرسال: ${sent} مؤشر (${totalFixedIndicators > 0 ? (sent/totalFixedIndicators*100).toFixed(1) : 0}%)
+    ⏳ المتبقية: ${pending} مؤشر (${totalFixedIndicators > 0 ? (pending/totalFixedIndicators*100).toFixed(1) : 0}%)
+    📅 ${monthName} ${currentYear}: ${currentMonthSent} مرسلة من ${totalFixedIndicators} مؤشر`);
+}
+
+// ==================== التحديث الذكي حسب التكرار ====================
+function getIndicatorFrequencyInfo(indicator) {
+    // تحديد نوع التكرار من البيانات
+    const frequency = indicator.frequency || indicator.type || 'monthly';
+    
+    const frequencyMap = {
+        'daily': { ar: 'يومي', en: 'Daily', icon: 'fa-calendar-day', color: '#f59e0b' },
+        'weekly': { ar: 'أسبوعي', en: 'Weekly', icon: 'fa-calendar-week', color: '#8b5cf6' },
+        'monthly': { ar: 'شهري', en: 'Monthly', icon: 'fa-calendar', color: '#3b82f6' },
+        'quarterly': { ar: 'ربع سنوي', en: 'Quarterly', icon: 'fa-calendar-alt', color: '#10b981' },
+        'yearly': { ar: 'سنوي', en: 'Yearly', icon: 'fa-calendar-check', color: '#ec4899' },
+        'custom': { ar: 'مخصص', en: 'Custom', icon: 'fa-calendar-plus', color: '#6366f1' }
+    };
+    
+    return frequencyMap[frequency] || frequencyMap['monthly'];
+}
+
+function showFrequencyStatistics() {
+    // تجميع المؤشرات حسب التكرار
+    const frequencyCounts = {
+        'daily': 0,
+        'weekly': 0,
+        'monthly': 0,
+        'quarterly': 0,
+        'yearly': 0,
+        'custom': 0
+    };
+    
+    allIndicators.forEach(ind => {
+        const freq = ind.frequency || ind.type || 'monthly';
+        if (frequencyCounts.hasOwnProperty(freq)) {
+            frequencyCounts[freq]++;
+        } else {
+            frequencyCounts['custom']++;
+        }
+    });
+    
+    console.log('📊 توزيع المؤشرات حسب التكرار:', frequencyCounts);
+    
+    // يمكن إضافة واجهة لعرض هذه الإحصاءات
+    const total = Object.values(frequencyCounts).reduce((a, b) => a + b, 0);
+    if (total > 0) {
+        console.log(`
+🔄 التحديث الذكي - توزيع المؤشرات:
+📅 يومي: ${frequencyCounts.daily} (${(frequencyCounts.daily/total*100).toFixed(1)}%)
+📆 أسبوعي: ${frequencyCounts.weekly} (${(frequencyCounts.weekly/total*100).toFixed(1)}%)
+📋 شهري: ${frequencyCounts.monthly} (${(frequencyCounts.monthly/total*100).toFixed(1)}%)
+📊 ربع سنوي: ${frequencyCounts.quarterly} (${(frequencyCounts.quarterly/total*100).toFixed(1)}%)
+📈 سنوي: ${frequencyCounts.yearly} (${(frequencyCounts.yearly/total*100).toFixed(1)}%)
+🎯 مخصص: ${frequencyCounts.custom} (${(frequencyCounts.custom/total*100).toFixed(1)}%)`);
+    }
+    
+    return frequencyCounts;
+}
+
+// ==================== Render Mobile Cards ====================
+function renderMobileCards() {
+    const container = document.getElementById('mobile-cards-view');
+    const tableCount = document.getElementById('table-count');
+    
+    if (!container) return;
+    
+    tableCount.textContent = filteredIndicators.length;
+    
+    const currentLang = document.documentElement.lang || 'ar';
+    
+    if (filteredIndicators.length === 0) {
+        const emptyTitle = currentLang === 'en' ? 'No Data' : 'لا توجد بيانات';
+        const emptyText = currentLang === 'en' ? 'No indicators found matching search criteria' : 'لم يتم العثور على مؤشرات تطابق معايير البحث';
+        
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>${emptyTitle}</h3>
+                <p>${emptyText}</p>
+            </div>
+        `;
+        return;
+    }
+    
+    // تجميع المؤشرات حسب القسم
+    const groupedByDepartment = {};
+    
+    // 🔧 خريطة تحويل أكواد الأقسام إلى أسماء
+    const departmentCodeMap = {
+        'dept-001': 'الطب المنزلي',
+        'dept-002': 'تجربة المريض',
+        'dept-003': 'الإحصاء',
+        'dept-004': 'الإدارة الطبية',
+        'dept-005': 'الجودة',
+        'dept-006': 'المختبر',
+        'dept-007': 'العلاج الطبيعي',
+        'dept-008': 'الطوارئ',
+        'dept-009': 'الصيدلية',
+        'dept-010': 'الموارد البشرية',
+        'dept-011': 'الصحة العامة',
+        'dept-012': 'المراجعة الاكلينيكية'
+    };
+    
+    filteredIndicators.forEach(ind => {
+        // ✅ تجاهل المؤشرات التي ليس لها قسم محدد
+        if (!ind.department || ind.department === 'غير محدد' || ind.department.trim() === '') {
+            return; // تخطي هذا المؤشر
+        }
+        
+        // 🔧 تنظيف اسم القسم: تحويل الأكواد إلى أسماء
+        let dept = ind.department;
+        if (dept.startsWith('dept-')) {
+            dept = departmentCodeMap[dept] || dept;
+        }
+        
+        if (!groupedByDepartment[dept]) {
+            groupedByDepartment[dept] = [];
+        }
+        groupedByDepartment[dept].push(ind);
+    });
+    
+    // أيقونات الأقسام
+    const departmentIcons = {
+        'الإدارة الطبية': 'fa-stethoscope',
+        'الجودة والسلامة': 'fa-shield-alt',
+        'الطوارئ': 'fa-ambulance',
+        'التمريض': 'fa-user-nurse',
+        'الصيدلة': 'fa-pills',
+        'المختبر': 'fa-flask',
+        'الأشعة': 'fa-x-ray',
+        'غير محدد': 'fa-folder'
+    };
+    
+    // ألوان الأقسام
+    const departmentColors = {
+        'الإدارة الطبية': 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+        'الجودة والسلامة': 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+        'الطوارئ': 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+        'التمريض': 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%)',
+        'الصيدلة': 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
+        'المختبر': 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
+        'الأشعة': 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
+        'غير محدد': 'linear-gradient(135deg, #64748b 0%, #475569 100%)'
+    };
+    
+    container.innerHTML = Object.keys(groupedByDepartment).map(department => {
+        const indicators = groupedByDepartment[department];
+        const icon = departmentIcons[department] || 'fa-folder';
+        const color = departmentColors[department] || 'linear-gradient(135deg, #64748b 0%, #475569 100%)';
+        const count = indicators.length;
+        const countText = currentLang === 'en' ? `${count} indicator${count > 1 ? 's' : ''}` : `${count} مؤشر${count > 1 ? 'ات' : ''}`;
+        
+        // ترجمة اسم القسم - فصل كامل بين العربية والإنجليزية
+        const departmentText = currentLang === 'en' 
+            ? (translations?.departments?.[department] || 'Not Specified')
+            : (department || 'غير محدد');
+        
+        const indicatorsHTML = indicators.map(ind => {
+        const date = ind.createdAt ? new Date(ind.createdAt).toLocaleDateString('ar-SA') : (currentLang === 'en' ? 'Not Available' : 'غير متوفر');
+        const statusClass = ind.status === 'sent' || ind.status === 'approved' ? 'status-approved' : 'status-pending';
+        const statusText = currentLang === 'en' 
+            ? (ind.status === 'sent' || ind.status === 'approved' ? 'Sent' : 'Pending')
+            : (ind.status === 'sent' || ind.status === 'approved' ? 'تم الإرسال' : 'لم يتم الإرسال');
+        const statusIcon = ind.status === 'sent' || ind.status === 'approved' ? 'fa-check-circle' : 'fa-clock';
+        
+        // ترجمة القسم - فصل كامل بين العربية والإنجليزية
+        let departmentText;
+        
+        // 🔧 تنظيف اسم القسم: تحويل الأكواد إلى أسماء حقيقية
+        let cleanDepartment = ind.department;
+        
+        // إذا كان اسم القسم يبدأ بـ "dept-" فهو كود، نحاول تحويله
+        if (cleanDepartment && cleanDepartment.startsWith('dept-')) {
+            // خريطة تحويل الأكواد إلى الأسماء
+            const departmentCodeMap = {
+                'dept-001': 'الطب المنزلي',
+                'dept-002': 'تجربة المريض',
+                'dept-003': 'الإحصاء',
+                'dept-004': 'الإدارة الطبية',
+                'dept-005': 'الجودة',
+                'dept-006': 'المختبر',
+                'dept-007': 'العلاج الطبيعي',
+                'dept-008': 'الطوارئ',
+                'dept-009': 'الصيدلية',
+                'dept-010': 'الموارد البشرية',
+                'dept-011': 'الصحة العامة',
+                'dept-012': 'المراجعة الاكلينيكية'
+            };
+            
+            // تحويل الكود إلى الاسم
+            cleanDepartment = departmentCodeMap[cleanDepartment] || cleanDepartment;
+        }
+        
+        if (currentLang === 'en') {
+            // الإنجليزية: استخدام الترجمة فقط، أو "Not Specified"
+            departmentText = translations?.departments?.[cleanDepartment] || 'Not Specified';
+        } else {
+            // العربية: استخدام القيمة العربية الأصلية
+            departmentText = cleanDepartment || 'غير محدد';
+        }
+        
+        // ترجمة المؤشر - فصل كامل بين العربية والإنجليزية
+        let indicatorText;
+        if (currentLang === 'en') {
+            // الإنجليزية: استخدام الترجمة فقط، أو "Not Specified"
+            indicatorText = translations?.indicators?.[ind.indicator] || 'Not Specified';
+        } else {
+            // العربية: استخدام القيمة العربية الأصلية
+            indicatorText = ind.indicator || 'غير محدد';
+        }
+        
+        // ✨ عرض اسم الشهر بدلاً من الرقم
+        let monthText = ind.month;
+        if (currentLang === 'en') {
+            const monthsEn = {'01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr', '05': 'May', '06': 'Jun',
+                            '07': 'Jul', '08': 'Aug', '09': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Dec'};
+            monthText = ind.month ? (monthsEn[ind.month] || ind.month) : 'N/A';
+        } else {
+            const monthsAr = {'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل', '05': 'مايو', '06': 'يونيو',
+                            '07': 'يوليو', '08': 'أغسطس', '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'};
+            monthText = ind.month ? (monthsAr[ind.month] || ind.month) : 'غ/م';
+        }
+        
+        // اختصار السنة (آخر رقمين)
+        const yearShort = ind.year ? ind.year.toString().slice(-2) : '??';
+        
+        // عرض اسم المستخدم أو البريد
+        const username = ind.ministerialUsername || ind.ministerialEmail || (currentLang === 'en' ? 'N/A' : 'غ/م');
+        const usernameShort = username.length > 20 ? username.substring(0, 20) + '..' : username;
+        
+        // ترجمة التسميات
+        const monthYearLabel = currentLang === 'en' ? 'Month/Year' : 'الشهر/السنة';
+        const usernameLabel = currentLang === 'en' ? 'Username' : 'اسم المستخدم';
+        const dateLabel = currentLang === 'en' ? 'Entry Date' : 'تاريخ الإدخال';
+        const viewText = currentLang === 'en' ? 'View' : 'عرض';
+        const downloadText = currentLang === 'en' ? 'Download' : 'تحميل';
+        const deleteText = currentLang === 'en' ? 'Delete' : 'حذف';
+        const notAvailable = currentLang === 'en' ? 'Not Available' : 'غير متوفر';
+        
+        // 🔄 التحديث الذكي - إضافة معلومات التكرار
+        const freqInfo = getIndicatorFrequencyInfo(ind);
+        const frequencyText = currentLang === 'en' ? freqInfo.en : freqInfo.ar;
+        
+        return `
+            <div class="indicator-item">
+                <div class="indicator-header">
+                    <div class="indicator-name">${indicatorText}</div>
+                    <span class="indicator-status ${statusClass}">
+                        <i class="fas ${statusIcon}"></i>
+                        ${statusText}
+                    </span>
+                </div>
+                <div class="indicator-body">
+                    <div class="indicator-row">
+                        <i class="fas fa-building" style="color: #6366f1;"></i>
+                        <span class="indicator-value" title="${departmentText}"><strong>${departmentText}</strong></span>
+                    </div>
+                    <div class="indicator-row">
+                        <i class="fas fa-calendar-alt" style="color: #3b82f6;"></i>
+                        <span class="indicator-value">${monthText} ${ind.year || yearShort}</span>
+                    </div>
+                    <div class="indicator-row">
+                        <i class="fas ${freqInfo.icon}" style="color: ${freqInfo.color};"></i>
+                        <span class="indicator-value" style="color: ${freqInfo.color}; font-weight: 600;">${frequencyText}</span>
+                    </div>
+                    <div class="indicator-row">
+                        <i class="fas fa-user" style="color: #10b981;"></i>
+                        <span class="indicator-value" title="${username}">${usernameShort}</span>
+                    </div>
+                    <div class="indicator-row">
+                        <i class="fas fa-clock" style="color: #f59e0b;"></i>
+                        <span class="indicator-value">${date}</span>
+                    </div>
+                </div>
+                <div class="indicator-actions">
+                    <button class="btn-icon btn-view" onclick="viewIndicator('${ind.id}')">
+                        <i class="fas fa-eye"></i>
+                        <span>${viewText}</span>
+                    </button>
+                    <button class="btn-icon btn-download" onclick="downloadIndicator('${ind.id}')">
+                        <i class="fas fa-download"></i>
+                        <span>${downloadText}</span>
+                    </button>
+                    <button class="btn-icon btn-delete" onclick="deleteIndicator('${ind.id}')">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>${deleteText}</span>
+                    </button>
+                </div>
+            </div>
+        `;
+        }).join('');
+        
+        return `
+            <div class="department-card" onclick="toggleDepartment(this)">
+                <div class="department-header" style="background: ${color};">
+                    <div class="department-info">
+                        <div class="department-icon">
+                            <i class="fas ${icon}"></i>
+                        </div>
+                        <div class="department-details">
+                            <div class="department-name">${departmentText}</div>
+                            <div class="department-count">${countText}</div>
+                        </div>
+                    </div>
+                    <div class="department-toggle">
+                        <span>${currentLang === 'en' ? 'View' : 'عرض'}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="indicators-list">
+                    ${indicatorsHTML}
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    console.log(`✅ تم عرض ${Object.keys(groupedByDepartment).length} أقسام مع ${filteredIndicators.length} مؤشر`);
+}
+
+// ==================== Render Desktop Table ====================
+function renderDesktopTable() {
+    const tbody = document.getElementById('indicators-tbody');
+    
+    if (!tbody) return;
+    
+    if (filteredIndicators.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="8">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>لا توجد بيانات</h3>
+                        <p>لم يتم العثور على مؤشرات تطابق معايير البحث</p>
+                    </div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+    
+    const currentLang = document.documentElement.lang || 'ar';
+    
+    tbody.innerHTML = filteredIndicators.map((ind, index) => {
+        // تنسيق التاريخ بشكل مختصر (يوم/شهر فقط)
+        let date = '—';
+        if (ind.createdAt) {
+            const d = new Date(ind.createdAt);
+            date = `${d.getDate()}/${d.getMonth() + 1}`;
+        }
+        
+        const statusClass = ind.status === 'sent' || ind.status === 'approved' ? 'status-approved' : 'status-pending';
+        const statusText = currentLang === 'en' 
+            ? (ind.status === 'sent' || ind.status === 'approved' ? '✓' : '⏳')
+            : (ind.status === 'sent' || ind.status === 'approved' ? '✓' : '⏳');
+        const statusIcon = ind.status === 'sent' || ind.status === 'approved' ? 'fa-check' : 'fa-clock';
+        
+        // ترجمة القسم - فصل كامل بين العربية والإنجليزية
+        let departmentText;
+        
+        // 🔧 تنظيف اسم القسم: تحويل الأكواد إلى أسماء حقيقية
+        let cleanDepartment = ind.department;
+        
+        // إذا كان اسم القسم يبدأ بـ "dept-" فهو كود، نحاول تحويله
+        if (cleanDepartment && cleanDepartment.startsWith('dept-')) {
+            // خريطة تحويل الأكواد إلى الأسماء
+            const departmentCodeMap = {
+                'dept-001': 'الطب المنزلي',
+                'dept-002': 'تجربة المريض',
+                'dept-003': 'الإحصاء',
+                'dept-004': 'الإدارة الطبية',
+                'dept-005': 'الجودة',
+                'dept-006': 'المختبر',
+                'dept-007': 'العلاج الطبيعي',
+                'dept-008': 'الطوارئ',
+                'dept-009': 'الصيدلية',
+                'dept-010': 'الموارد البشرية',
+                'dept-011': 'الصحة العامة',
+                'dept-012': 'المراجعة الاكلينيكية'
+            };
+            
+            // تحويل الكود إلى الاسم
+            cleanDepartment = departmentCodeMap[cleanDepartment] || cleanDepartment;
+        }
+        
+        if (currentLang === 'en') {
+            // الإنجليزية: استخدام الترجمة فقط، أو "Not Specified"
+            departmentText = translations?.departments?.[cleanDepartment] || 'Not Specified';
+        } else {
+            // العربية: استخدام القيمة العربية الأصلية
+            departmentText = cleanDepartment || 'غير محدد';
+        }
+        
+        // ترجمة المؤشر - فصل كامل بين العربية والإنجليزية
+        let indicatorText;
+        if (currentLang === 'en') {
+            // الإنجليزية: استخدام الترجمة فقط، أو "Not Specified"
+            indicatorText = translations?.indicators?.[ind.indicator] || 'Not Specified';
+        } else {
+            // العربية: استخدام القيمة العربية الأصلية
+            indicatorText = ind.indicator || 'غير محدد';
+        }
+        
+        // ترجمة الشهر مع اختصار ذكي
+        let monthText = ind.month;
+        const monthsAr = {'01': '1', '02': '2', '03': '3', '04': '4', '05': '5', '06': '6',
+                        '07': '7', '08': '8', '09': '9', '10': '10', '11': '11', '12': '12'};
+        const monthsEn = {'01': 'J', '02': 'F', '03': 'M', '04': 'A', '05': 'M', '06': 'J',
+                        '07': 'J', '08': 'A', '09': 'S', '10': 'O', '11': 'N', '12': 'D'};
+        if (currentLang === 'en') {
+            monthText = monthsEn[ind.month] || ind.month;
+        } else {
+            monthText = monthsAr[ind.month] || ind.month;
+        }
+        
+        // اختصار السنة (آخر رقمين فقط)
+        const yearShort = ind.year ? ind.year.toString().slice(-2) : '—';
+        
+        // عرض اسم المستخدم (أولوية لـ ministerialUsername)
+        const username = ind.ministerialUsername || ind.ministerialEmail || '—';
+        let usernameShort = '—';
+        if (username !== '—') {
+            usernameShort = username.length > 15 
+                ? username.substring(0, 15) + '..' 
+                : username;
+        }
+        
+        return `
+            <tr>
+                <td>${index + 1}</td>
+                <td title="${departmentText}">${departmentText}</td>
+                <td title="${indicatorText}">${indicatorText}</td>
+                <td title="${monthText}/${ind.year}">${monthText}/${yearShort}</td>
+                <td title="${username}">${usernameShort}</td>
+                <td>${date}</td>
+                <td>
+                    <span class="status-badge ${statusClass}">
+                        <i class="fas ${statusIcon}"></i>
+                    </span>
+                </td>
+                <td>
+                    <div class="action-btns">
+                        <button class="btn-icon btn-view" onclick="viewIndicator('${ind.id}')" title="${currentLang === 'en' ? 'View' : 'عرض'}">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn-icon btn-download" onclick="downloadIndicator('${ind.id}')" title="${currentLang === 'en' ? 'Download' : 'تحميل'}">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="btn-icon btn-delete" onclick="deleteIndicator('${ind.id}')" title="${currentLang === 'en' ? 'Delete' : 'حذف'}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+    
+    console.log(`✅ تم عرض ${filteredIndicators.length} مؤشر في الجدول`);
+}
+
+// ==================== Populate Filters ====================
+function populateFilters() {
+    console.log('🔧 بدء populateFilters...');
+    
+    // Populate departments from localStorage (loaded by initial-data.js)
+    const departmentFilter = document.getElementById('filter-department');
+    
+    if (!departmentFilter) {
+        console.error('❌ لم يتم العثور على عنصر filter-department');
+        return;
+    }
+    
+    console.log('✅ تم العثور على filter-department');
+    console.log('📊 عدد options الحالية:', departmentFilter.options.length);
+    
+    // Get departments from localStorage
+    const storedDepartments = localStorage.getItem('departments');
+    console.log('🔍 storedDepartments:', storedDepartments ? 'موجود' : 'غير موجود');
+    
+    let departments = [];
+    
+    if (storedDepartments) {
+        try {
+            departments = JSON.parse(storedDepartments);
+            console.log('📂 تحميل الأقسام من localStorage:', departments.length);
+            console.log('📂 أول قسم:', departments[0]);
+            
+            departments.forEach((dept, index) => {
+                const option = document.createElement('option');
+                option.value = dept.name_ar;
+                option.textContent = dept.name_ar;
+                departmentFilter.appendChild(option);
+                console.log(`✅ تمت إضافة القسم ${index + 1}:`, dept.name_ar);
+            });
+            
+            // إضافة خيار "أخرى"
+            const otherOption = document.createElement('option');
+            otherOption.value = 'other';
+            otherOption.textContent = 'أخرى';
+            otherOption.setAttribute('data-translate', 'other'); // لتسهيل الترجمة
+            departmentFilter.appendChild(otherOption);
+            console.log('✅ تمت إضافة خيار "أخرى"');
+            
+            console.log('✅ إجمالي options بعد الإضافة:', departmentFilter.options.length);
+        } catch (e) {
+            console.error('❌ خطأ في قراءة الأقسام:', e);
+        }
+    } else {
+        console.warn('⚠️ localStorage فارغ - استخدام fallback');
+        
+        // 🔧 خريطة تحويل أكواد الأقسام إلى أسماء
+        const departmentCodeMap = {
+            'dept-001': 'الطب المنزلي',
+            'dept-002': 'تجربة المريض',
+            'dept-003': 'الإحصاء',
+            'dept-004': 'الإدارة الطبية',
+            'dept-005': 'الجودة',
+            'dept-006': 'المختبر',
+            'dept-007': 'العلاج الطبيعي',
+            'dept-008': 'الطوارئ',
+            'dept-009': 'الصيدلية',
+            'dept-010': 'الموارد البشرية',
+            'dept-011': 'الصحة العامة',
+            'dept-012': 'المراجعة الاكلينيكية'
+        };
+        
+        // Fallback: Use departments from submitted indicators
+        const rawDepts = allIndicators.map(ind => {
+            let dept = ind.department;
+            // تحويل الأكواد إلى أسماء
+            if (dept && dept.startsWith('dept-')) {
+                dept = departmentCodeMap[dept] || dept;
+            }
+            return dept;
+        });
+        
+        departments = [...new Set(rawDepts)].filter(Boolean);
+        console.log('⚠️ أقسام من allIndicators:', departments.length);
+        
+        departments.forEach(dept => {
+            const option = document.createElement('option');
+            option.value = dept;
+            option.textContent = dept;
+            departmentFilter.appendChild(option);
+        });
+        
+        // إضافة خيار "أخرى"
+        const otherOption = document.createElement('option');
+        otherOption.value = 'other';
+        otherOption.textContent = 'أخرى';
+        otherOption.setAttribute('data-translate', 'other'); // لتسهيل الترجمة
+        departmentFilter.appendChild(otherOption);
+    }
+    
+    // Populate years
+    const yearFilter = document.getElementById('filter-year');
+    
+    if (!yearFilter) {
+        console.error('❌ لم يتم العثور على عنصر filter-year');
+        return;
+    }
+    
+    console.log('✅ تم العثور على filter-year');
+    
+    const currentYear = new Date().getFullYear();
+    const startYear = 2025; // تبدأ من 2025
+    
+    console.log('📅 تحميل السنوات من', startYear, 'إلى', startYear + 10);
+    
+    // Add years from 2025 onwards (up to 10 years)
+    for (let year = startYear; year <= startYear + 10; year++) {
+        const option = document.createElement('option');
+        option.value = year;
+        option.textContent = year;
+        yearFilter.appendChild(option);
+    }
+    
+    console.log('✅ تم تحميل الفلاتر بنجاح:', departments.length, 'أقسام و', (startYear + 10 - startYear + 1), 'سنوات');
+}
+
+// ==================== Apply Filters ====================
+function applyFilters() {
+    const department = document.getElementById('filter-department').value;
+    const month = document.getElementById('filter-month').value;
+    const year = document.getElementById('filter-year').value;
+    const status = document.getElementById('filter-status').value;
+    const search = document.getElementById('filter-search').value.toLowerCase();
+    
+    // 🔧 خريطة تحويل أكواد الأقسام إلى أسماء
+    const departmentCodeMap = {
+        'dept-001': 'الطب المنزلي',
+        'dept-002': 'تجربة المريض',
+        'dept-003': 'الإحصاء',
+        'dept-004': 'الإدارة الطبية',
+        'dept-005': 'الجودة',
+        'dept-006': 'المختبر',
+        'dept-007': 'العلاج الطبيعي',
+        'dept-008': 'الطوارئ',
+        'dept-009': 'الصيدلية',
+        'dept-010': 'الموارد البشرية',
+        'dept-011': 'الصحة العامة',
+        'dept-012': 'المراجعة الاكلينيكية'
+    };
+    
+    filteredIndicators = allIndicators.filter(ind => {
+        // 🔧 تنظيف اسم القسم قبل المقارنة
+        let cleanDept = ind.department;
+        if (cleanDept && cleanDept.startsWith('dept-')) {
+            cleanDept = departmentCodeMap[cleanDept] || cleanDept;
+        }
+        
+        const matchDepartment = !department || cleanDept === department;
+        const matchMonth = !month || ind.month === month;
+        const matchYear = !year || ind.year === year;
+        const matchStatus = !status || ind.status === status;
+        const matchSearch = !search || 
+            ind.indicator?.toLowerCase().includes(search) ||
+            cleanDept?.toLowerCase().includes(search) ||
+            ind.ministerialEmail?.toLowerCase().includes(search);
+        
+        return matchDepartment && matchMonth && matchYear && matchStatus && matchSearch;
+    });
+    
+    renderMobileCards();
+    renderDesktopTable();
+    console.log(`🔍 تم تطبيق الفلاتر: ${filteredIndicators.length} من ${allIndicators.length}`);
+}
+
+// ==================== Reset Filters ====================
+function resetFilters() {
+    document.getElementById('filter-department').value = '';
+    document.getElementById('filter-month').value = '';
+    document.getElementById('filter-year').value = '';
+    document.getElementById('filter-status').value = '';
+    document.getElementById('filter-search').value = '';
+    
+    filteredIndicators = [...allIndicators];
+    renderMobileCards();
+    renderDesktopTable();
+    
+    console.log('🔄 تم إعادة تعيين الفلاتر');
+}
+
+// ==================== Set Current Month Filter ====================
+function setCurrentMonthFilter() {
+    const now = new Date();
+    const currentMonth = (now.getMonth() + 1).toString().padStart(2, '0');
+    const currentYear = now.getFullYear().toString();
+    
+    // تعيين الشهر الحالي في الفلتر
+    const monthSelect = document.getElementById('filter-month');
+    const yearSelect = document.getElementById('filter-year');
+    
+    if (monthSelect) {
+        monthSelect.value = currentMonth;
+    }
+    
+    if (yearSelect) {
+        yearSelect.value = currentYear;
+    }
+    
+    // تطبيق الفلتر تلقائيًا
+    applyFilters();
+    
+    const monthsAr = {'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل', '05': 'مايو', '06': 'يونيو',
+                      '07': 'يوليو', '08': 'أغسطس', '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'};
+    
+    console.log(`📅 تم تفعيل فلتر الشهر الحالي: ${monthsAr[currentMonth]} ${currentYear}`);
+}
+
+// ==================== View Indicator ====================
+function viewIndicator(id) {
+    const indicator = allIndicators.find(ind => ind.id === id);
+    if (!indicator) {
+        alert('❌ لم يتم العثور على المؤشر');
+        return;
+    }
+    
+    const date = indicator.createdAt ? new Date(indicator.createdAt).toLocaleString('ar-SA') : 'غير متوفر';
+    const statusText = indicator.status === 'sent' || indicator.status === 'approved' ? 'تم الإرسال' : 'لم يتم الإرسال';
+    
+    const modalBody = document.getElementById('modal-body');
+    modalBody.innerHTML = `
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-building"></i> القسم</div>
+            <div class="detail-value">${indicator.department || 'غير محدد'}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-chart-bar"></i> المؤشر</div>
+            <div class="detail-value">${indicator.indicator || 'غير محدد'}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-calendar-alt"></i> الشهر/السنة</div>
+            <div class="detail-value">${indicator.month}/${indicator.year}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-user-circle"></i> اليوزر الوزاري</div>
+            <div class="detail-value">${indicator.ministerialUsername || 'غير متوفر'}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-envelope"></i> البريد الوزاري</div>
+            <div class="detail-value">${indicator.ministerialEmail || 'غير متوفر'}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-database"></i> بيانات المؤشر</div>
+            <div class="detail-value">${indicator.data || 'لا توجد بيانات'}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-sticky-note"></i> الملاحظات</div>
+            <div class="detail-value">${indicator.notes || 'لا توجد ملاحظات'}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-file"></i> اسم الملف</div>
+            <div class="detail-value">${indicator.fileName || 'لا يوجد ملف'}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-user"></i> تم الإدخال بواسطة</div>
+            <div class="detail-value">${indicator.submittedBy || 'غير محدد'}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-clock"></i> تاريخ الإدخال</div>
+            <div class="detail-value">${date}</div>
+        </div>
+        <div class="detail-row">
+            <div class="detail-label"><i class="fas fa-tasks"></i> الحالة</div>
+            <div class="detail-value">${statusText}</div>
+        </div>
+    `;
+    
+    document.getElementById('view-modal').classList.add('active');
+    console.log('👁️ عرض تفاصيل المؤشر:', indicator.id);
+}
+
+// ==================== Close Modal ====================
+function closeModal() {
+    document.getElementById('view-modal').classList.remove('active');
+}
+
+// Close modal on background click
+document.getElementById('view-modal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+
+// ==================== Download Indicator ====================
+function downloadIndicator(id) {
+    const indicator = allIndicators.find(ind => ind.id === id);
+    if (!indicator) {
+        alert('❌ لم يتم العثور على المؤشر');
+        return;
+    }
+    
+    // Check if there's file data
+    if (!indicator.fileData && !indicator.filledFileUrl) {
+        alert('❌ لا يوجد ملف مرفق مع هذا المؤشر');
+        return;
+    }
+    
+    try {
+        // Get file data (try both fields for compatibility)
+        const fileData = indicator.fileData || indicator.filledFileUrl;
+        const fileName = indicator.fileName || `indicator-${indicator.department}-${indicator.month}-${indicator.year}`;
+        
+        // Create download link
+        const link = document.createElement('a');
+        link.href = fileData;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        console.log('💾 تم تحميل الملف:', fileName);
+        alert('✅ تم تحميل الملف بنجاح!');
+    } catch (error) {
+        console.error('❌ خطأ في تحميل الملف:', error);
+        alert('❌ فشل تحميل الملف. الرجاء المحاولة مرة أخرى.');
+    }
+}
+
+// ==================== Delete Indicator ====================
+function deleteIndicator(id) {
+    if (!confirm('⚠️ هل أنت متأكد من حذف هذا المؤشر؟\nلا يمكن التراجع عن هذا الإجراء!')) {
+        return;
+    }
+    
+    // Remove from array
+    allIndicators = allIndicators.filter(ind => ind.id !== id);
+    
+    // Save to localStorage
+    localStorage.setItem('indicators', JSON.stringify(allIndicators));
+    
+    // Refresh display
+    loadIndicators();
+    applyFilters();
+    
+    console.log('🗑️ تم حذف المؤشر:', id);
+    alert('✅ تم حذف المؤشر بنجاح!');
+}
+
+// ==================== Refresh Data ====================
+function refreshData() {
+    console.log('🔄 تحديث البيانات...');
+    loadIndicators();
+    resetFilters();
+    alert('✅ تم تحديث البيانات بنجاح!');
+}
+
+// ==================== Export Data ====================
+// ==================== عرض تفاصيل البطاقات ====================
+function showCardDetails(type) {
+    const currentLang = document.documentElement.lang || 'ar';
+    let filtered = [];
+    let title = '';
+    
+    switch(type) {
+        case 'all':
+            filtered = allIndicators;
+            title = currentLang === 'ar' ? '📊 جميع المؤشرات' : '📊 All Indicators';
+            break;
+        case 'sent':
+            filtered = allIndicators.filter(ind => ind.status === 'sent' || ind.status === 'approved');
+            title = currentLang === 'ar' ? '✅ المؤشرات المُرسلة' : '✅ Sent Indicators';
+            break;
+        case 'pending':
+            filtered = allIndicators.filter(ind => ind.status === 'pending' || ind.status === 'draft');
+            title = currentLang === 'ar' ? '⏳ المؤشرات المُعلّقة' : '⏳ Pending Indicators';
+            break;
+        case 'today':
+            const today = new Date().toDateString();
+            filtered = allIndicators.filter(ind => {
+                if (!ind.createdAt) return false;
+                return new Date(ind.createdAt).toDateString() === today;
+            });
+            title = currentLang === 'ar' ? '📅 مؤشرات اليوم' : '📅 Today\'s Indicators';
+            break;
+        case 'current-month':
+            const now = new Date();
+            const currentMonth = (now.getMonth() + 1).toString().padStart(2, '0');
+            const currentYear = now.getFullYear().toString();
+            filtered = allIndicators.filter(ind => {
+                return ind.month === currentMonth && ind.year === currentYear;
+            });
+            const monthsAr = {'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': 'أبريل', '05': 'مايو', '06': 'يونيو',
+                              '07': 'يوليو', '08': 'أغسطس', '09': 'سبتمبر', '10': 'أكتوبر', '11': 'نوفمبر', '12': 'ديسمبر'};
+            const monthsEn = {'01': 'January', '02': 'February', '03': 'March', '04': 'April', '05': 'May', '06': 'June',
+                              '07': 'July', '08': 'August', '09': 'September', '10': 'October', '11': 'November', '12': 'December'};
+            const monthName = currentLang === 'ar' ? monthsAr[currentMonth] : monthsEn[currentMonth];
+            title = currentLang === 'ar' ? `📅 مؤشرات ${monthName} ${currentYear}` : `📅 ${monthName} ${currentYear} Indicators`;
+            break;
+    }
+    
+    if (filtered.length === 0) {
+        alert(currentLang === 'ar' ? '⚠️ لا توجد بيانات للعرض' : '⚠️ No data to display');
+        return;
+    }
+    
+    // إنشاء Modal
+    const modal = document.createElement('div');
+    modal.className = 'modal active';
+    modal.style.zIndex = '10000';
+    
+    let dataHTML = '';
+    filtered.forEach((ind, index) => {
+        const date = ind.createdAt ? new Date(ind.createdAt).toLocaleString(currentLang === 'ar' ? 'ar-SA' : 'en-US') : '-';
+        const statusText = ind.status === 'sent' || ind.status === 'approved' 
+            ? (currentLang === 'ar' ? '✅ تم الإرسال' : '✅ Sent')
+            : (currentLang === 'ar' ? '⏳ لم يتم الإرسال' : '⏳ Pending');
+        
+        const statusColor = ind.status === 'sent' || ind.status === 'approved' ? '#10b981' : '#f59e0b';
+        
+        dataHTML += `
+            <div style="background: var(--bg-light); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-right: 5px solid ${statusColor};">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h4 style="color: var(--navy-dark); margin: 0; font-size: 1.1rem;">
+                        <i class="fas fa-hashtag" style="color: ${statusColor};"></i> ${currentLang === 'ar' ? 'المؤشر' : 'Indicator'} #${index + 1}
+                    </h4>
+                    <span style="background: ${statusColor}; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">
+                        ${statusText}
+                    </span>
+                </div>
+                
+                <div style="display: grid; gap: 0.5rem;">
+                    <p style="margin: 0; color: var(--text-dark);"><strong><i class="fas fa-building" style="color: #1e3a8a; width: 20px;"></i> ${currentLang === 'ar' ? 'القسم:' : 'Department:'}</strong> ${ind.department || '-'}</p>
+                    <p style="margin: 0; color: var(--text-dark);"><strong><i class="fas fa-chart-bar" style="color: #3b82f6; width: 20px;"></i> ${currentLang === 'ar' ? 'المؤشر:' : 'Indicator:'}</strong> ${ind.indicator || '-'}</p>
+                    <p style="margin: 0; color: var(--text-dark);"><strong><i class="fas fa-calendar-alt" style="color: #8b5cf6; width: 20px;"></i> ${currentLang === 'ar' ? 'الشهر:' : 'Month:'}</strong> ${ind.month || '-'} / ${ind.year || '-'}</p>
+                    <p style="margin: 0; color: var(--text-dark);"><strong><i class="fas fa-user" style="color: #10b981; width: 20px;"></i> ${currentLang === 'ar' ? 'اليوزر الوزاري:' : 'Ministerial User:'}</strong> ${ind.ministerialUsername || '-'}</p>
+                    ${ind.ministerialEmail ? `<p style="margin: 0; color: var(--text-dark);"><strong><i class="fas fa-envelope" style="color: #06b6d4; width: 20px;"></i> ${currentLang === 'ar' ? 'البريد:' : 'Email:'}</strong> ${ind.ministerialEmail}</p>` : ''}
+                    <p style="margin: 0; color: var(--text-dark);"><strong><i class="fas fa-database" style="color: #f59e0b; width: 20px;"></i> ${currentLang === 'ar' ? 'البيانات:' : 'Data:'}</strong> ${ind.data || '-'}</p>
+                    ${ind.notes ? `<p style="margin: 0; color: var(--text-dark);"><strong><i class="fas fa-sticky-note" style="color: #ec4899; width: 20px;"></i> ${currentLang === 'ar' ? 'الملاحظات:' : 'Notes:'}</strong> ${ind.notes}</p>` : ''}
+                    <p style="margin: 0; color: var(--text-light); font-size: 0.85rem;"><strong><i class="fas fa-clock" style="color: #64748b; width: 20px;"></i> ${currentLang === 'ar' ? 'التاريخ:' : 'Date:'}</strong> ${date}</p>
+                </div>
+            </div>
+        `;
+    });
+    
+    modal.innerHTML = `
+        <div class="modal-overlay" onclick="this.parentElement.remove()"></div>
+        <div class="modal-content" style="max-width: 800px; max-height: 85vh; overflow-y: auto;">
+            <div class="modal-header" style="background: linear-gradient(135deg, var(--navy-dark), var(--navy-light)); color: white; padding: 1.5rem; border-radius: 12px 12px 0 0;">
+                <h2 style="margin: 0;">${title}</h2>
+                <button class="modal-close" onclick="this.closest('.modal').remove()" style="background: rgba(255,255,255,0.2); border: none; color: white; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 1.5rem;">
+                ${dataHTML}
+                <p style="text-align: center; color: var(--text-light); margin-top: 1.5rem; font-weight: 600; border-top: 2px solid var(--border); padding-top: 1rem;">
+                    ${currentLang === 'ar' ? 'إجمالي السجلات:' : 'Total Records:'} <strong style="color: var(--navy-dark); font-size: 1.2rem;">${filtered.length}</strong>
+                </p>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    console.log(`📊 عرض تفاصيل ${type}: ${filtered.length} مؤشرات`);
+}
+
+function exportData() {
+    if (allIndicators.length === 0) {
+        alert('⚠️ لا توجد بيانات للتصدير');
+        return;
+    }
+    
+    // Create CSV content with proper UTF-8 BOM for Arabic support
+    const BOM = '\uFEFF';
+    let csv = BOM + 'القسم,المؤشر,الشهر,السنة,اليوزر الوزاري,البريد الوزاري,البيانات,الملاحظات,تاريخ الإدخال,الحالة\n';
+    
+    allIndicators.forEach(ind => {
+        const date = ind.createdAt ? new Date(ind.createdAt).toLocaleDateString('ar-SA') : '';
+        const statusText = ind.status === 'sent' || ind.status === 'approved' ? 'تم الإرسال' : 'لم يتم الإرسال';
+        
+        // Clean data to avoid CSV formatting issues
+        const cleanData = (text) => {
+            if (!text) return '';
+            return String(text).replace(/"/g, '""').replace(/\n/g, ' ');
+        };
+        
+        csv += `"${cleanData(ind.department)}","${cleanData(ind.indicator)}","${ind.month}","${ind.year}","${cleanData(ind.ministerialUsername)}","${cleanData(ind.ministerialEmail)}","${cleanData(ind.data)}","${cleanData(ind.notes)}","${date}","${statusText}"\n`;
+    });
+    
+    // Create download link with UTF-8 encoding
+    const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `تقرير-المؤشرات-${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    
+    console.log('📤 تم تصدير البيانات');
+    alert('✅ تم تصدير التقرير بنجاح!');
+}
+
+// ==================== Clear All Data ====================
+function clearAllData() {
+    if (!confirm('⚠️ هل أنت متأكد من حذف جميع المؤشرات؟\\nسيتم حذف جميع البيانات نهائياً ولا يمكن استرجاعها!')) {
+        return;
+    }
+    
+    if (!confirm('⚠️ تأكيد نهائي: هل أنت متأكد تماماً؟')) {
+        return;
+    }
+    
+    // Clear localStorage
+    localStorage.removeItem('indicators');
+    
+    // Reload
+    loadIndicators();
+    
+    console.log('🗑️ تم حذف جميع المؤشرات');
+    alert('✅ تم حذف جميع البيانات بنجاح!');
+}
+
+// ==================== Dark Mode ====================
+function setupDarkMode() {
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    const body = document.body;
+    
+    // Load saved preference
+    const isDarkMode = localStorage.getItem('darkMode') === 'true';
+    if (isDarkMode) {
+        body.classList.add('dark-mode');
+        if (darkModeToggle) {
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    }
+}
+
+// Toggle dark mode function (called by onclick)
+function toggleDarkMode() {
+    const body = document.body;
+    body.classList.toggle('dark-mode');
+    const isNowDark = body.classList.contains('dark-mode');
+    localStorage.setItem('darkMode', isNowDark);
+    
+    const darkModeToggle = document.getElementById('dark-mode-toggle');
+    if (darkModeToggle) {
+        darkModeToggle.innerHTML = isNowDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    }
+    
+    console.log('🌓 تم تبديل الوضع:', isNowDark ? 'داكن' : 'فاتح');
+}
+
+// ==================== Logout ====================
+function setupLogout() {
+    // Just for initialization if needed
+    console.log('✅ تم تهيئة زر تسجيل الخروج');
+}
+
+// Logout function (called by onclick)
+function logout() {
+    const currentLang = document.documentElement.lang || 'ar';
+    const confirmMsg = currentLang === 'en' 
+        ? 'Are you sure you want to logout?' 
+        : 'هل أنت متأكد من تسجيل الخروج؟';
+    
+    if (confirm(confirmMsg)) {
+        sessionStorage.clear();
+        localStorage.removeItem('managerSession');
+        window.location.href = 'index.html';
+        console.log('👋 تم تسجيل الخروج');
+    }
+}
+
+// ==================== Toggle Department Accordion ====================
+function toggleDepartment(card) {
+    card.classList.toggle('expanded');
+}
+
+// ==================== تغيير اللغة ====================
+function toggleManagerLanguage() {
+    const currentLang = document.documentElement.lang || 'ar';
+    
+    if (currentLang === 'ar') {
+        // التحويل للإنجليزية
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        
+        // تحديث العنوان والمستشفى
+        document.querySelector('.header-title h1').innerHTML = '<i class="fas fa-chart-line"></i> Dashboard';
+        document.querySelector('.header-title p').textContent = 'Balasmr General Hospital';
+        document.getElementById('manager-name').textContent = 'Manager';
+        
+        // تحديث tooltips
+        document.getElementById('add-indicator-btn').title = 'Add New Indicator';
+        document.getElementById('assign-employee-btn').title = 'Assign Employee';
+        document.getElementById('language-toggle').title = 'تغيير اللغة / Change Language';
+        document.getElementById('dark-mode-toggle').title = 'Toggle Dark Mode';
+        document.getElementById('logout-btn').title = 'Logout';
+        
+        // تحديث عنوان الصفحة
+        const pageTitle = document.querySelector('.page-title h2');
+        if (pageTitle) pageTitle.textContent = 'Hospital Indicators';
+        
+        const pageDesc = document.querySelector('.page-title p');
+        if (pageDesc) pageDesc.textContent = 'View and manage all indicators';
+        
+        // تحديث بطاقات الإحصائيات
+        const statLabels = document.querySelectorAll('.stat-label');
+        if (statLabels[0]) statLabels[0].textContent = 'Total Indicators';
+        if (statLabels[1]) statLabels[1].textContent = 'Sent';
+        if (statLabels[2]) statLabels[2].textContent = 'Not Sent';
+        if (statLabels[3]) statLabels[3].textContent = 'Today\'s Indicators';
+        
+        // تحديث أزرار الفلترة
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.placeholder = 'Search by department, indicator, or user...';
+        
+        const departmentFilter = document.getElementById('filter-department');
+        if (departmentFilter && departmentFilter.options[0]) {
+            departmentFilter.options[0].textContent = '-- All Departments --';
+        }
+        
+        const monthFilter = document.getElementById('filter-month');
+        if (monthFilter && monthFilter.options[0]) {
+            monthFilter.options[0].textContent = '-- All Months --';
+        }
+        
+        const statusFilter = document.getElementById('filter-status');
+        if (statusFilter) {
+            if (statusFilter.options[0]) statusFilter.options[0].textContent = '-- All Statuses --';
+            if (statusFilter.options[1]) statusFilter.options[1].textContent = 'Approved';
+            if (statusFilter.options[2]) statusFilter.options[2].textContent = 'Under Review';
+            if (statusFilter.options[3]) statusFilter.options[3].textContent = 'Sent';
+        }
+        
+        // تحديث عناوين الجدول
+        const tableHeaders = document.querySelectorAll('.desktop-table th');
+        if (tableHeaders.length >= 8) {
+            tableHeaders[0].textContent = '#';
+            tableHeaders[1].textContent = 'Department';
+            tableHeaders[2].textContent = 'Indicator';
+            tableHeaders[3].textContent = 'Month/Year';
+            tableHeaders[4].textContent = 'Ministerial User';
+            tableHeaders[5].textContent = 'Entry Date';
+            tableHeaders[6].textContent = 'Status';
+            tableHeaders[7].textContent = 'Actions';
+        }
+        
+        // تحديث رسالة الحالة الفارغة
+        const emptyState = document.querySelector('.empty-state h3');
+        if (emptyState) emptyState.textContent = 'No Data';
+        
+        const emptyStateP = document.querySelector('.empty-state p');
+        if (emptyStateP) emptyStateP.textContent = 'No indicators have been entered yet';
+        
+        // ترجمة الأقسام والمؤشرات في القوائم
+        translateDropdowns('en');
+        
+        // ترجمة النماذج المنبثقة
+        translateModals('en');
+        
+        // ترجمة البيانات المعروضة
+        translateDisplayedData('en');
+        
+        localStorage.setItem('managerLanguage', 'en');
+    } else {
+        // التحويل للعربية
+        document.documentElement.lang = 'ar';
+        document.documentElement.dir = 'rtl';
+        
+        document.querySelector('.header-title h1').innerHTML = '<i class="fas fa-chart-line"></i> لوحة التحكم';
+        document.querySelector('.header-title p').textContent = 'مستشفى بلسمر العام';
+        document.getElementById('manager-name').textContent = 'المدير';
+        
+        document.getElementById('add-indicator-btn').title = 'إضافة مؤشر جديد';
+        document.getElementById('assign-employee-btn').title = 'تكليف موظف';
+        document.getElementById('language-toggle').title = 'تغيير اللغة / Change Language';
+        document.getElementById('dark-mode-toggle').title = 'التبديل للوضع الداكن';
+        document.getElementById('logout-btn').title = 'تسجيل الخروج';
+        
+        const pageTitle = document.querySelector('.page-title h2');
+        if (pageTitle) pageTitle.textContent = 'مؤشرات المستشفى';
+        
+        const pageDesc = document.querySelector('.page-title p');
+        if (pageDesc) pageDesc.textContent = 'عرض وإدارة جميع المؤشرات';
+        
+        const statLabels = document.querySelectorAll('.stat-label');
+        if (statLabels[0]) statLabels[0].textContent = 'إجمالي المؤشرات';
+        if (statLabels[1]) statLabels[1].textContent = 'تم الإرسال';
+        if (statLabels[2]) statLabels[2].textContent = 'لم يتم الإرسال';
+        if (statLabels[3]) statLabels[3].textContent = 'مؤشرات اليوم';
+        
+        const searchInput = document.getElementById('search-input');
+        if (searchInput) searchInput.placeholder = 'ابحث بالقسم أو المؤشر أو المستخدم...';
+        
+        const departmentFilter = document.getElementById('filter-department');
+        if (departmentFilter && departmentFilter.options[0]) {
+            departmentFilter.options[0].textContent = '-- كل الأقسام --';
+        }
+        
+        const monthFilter = document.getElementById('filter-month');
+        if (monthFilter && monthFilter.options[0]) {
+            monthFilter.options[0].textContent = '-- كل الأشهر --';
+        }
+        
+        const statusFilter = document.getElementById('filter-status');
+        if (statusFilter) {
+            if (statusFilter.options[0]) statusFilter.options[0].textContent = '-- كل الحالات --';
+            if (statusFilter.options[1]) statusFilter.options[1].textContent = 'موافق عليها';
+            if (statusFilter.options[2]) statusFilter.options[2].textContent = 'قيد المراجعة';
+            if (statusFilter.options[3]) statusFilter.options[3].textContent = 'مرسل';
+        }
+        
+        const tableHeaders = document.querySelectorAll('.desktop-table th');
+        if (tableHeaders.length >= 8) {
+            tableHeaders[0].textContent = '#';
+            tableHeaders[1].textContent = 'القسم';
+            tableHeaders[2].textContent = 'المؤشر';
+            tableHeaders[3].textContent = 'الشهر/السنة';
+            tableHeaders[4].textContent = 'اليوزر الوزاري';
+            tableHeaders[5].textContent = 'تاريخ الإدخال';
+            tableHeaders[6].textContent = 'الحالة';
+            tableHeaders[7].textContent = 'الإجراءات';
+        }
+        
+        const emptyState = document.querySelector('.empty-state h3');
+        if (emptyState) emptyState.textContent = 'لا توجد بيانات';
+        
+        const emptyStateP = document.querySelector('.empty-state p');
+        if (emptyStateP) emptyStateP.textContent = 'لم يتم إدخال أي مؤشرات بعد';
+        
+        translateDropdowns('ar');
+        translateModals('ar');
+        translateDisplayedData('ar');
+        
+        localStorage.setItem('managerLanguage', 'ar');
+    }
+}
+
+function translateDropdowns(lang) {
+    // ترجمة قائمة الأقسام
+    const deptFilter = document.getElementById('filter-department');
+    if (deptFilter) {
+        // Translate first option (All Departments)
+        if (deptFilter.options[0]) {
+            deptFilter.options[0].textContent = lang === 'en' ? 'All Departments' : 'جميع الأقسام';
+        }
+        
+        // Get departments from localStorage
+        const storedDepartments = localStorage.getItem('departments');
+        if (storedDepartments) {
+            try {
+                const departments = JSON.parse(storedDepartments);
+                // Translate department options (starting from index 1)
+                Array.from(deptFilter.options).forEach((opt, idx) => {
+                    if (idx > 0 && opt.value) {
+                        // التحقق من خيار "أخرى"
+                        if (opt.value === 'أخرى' || opt.value === 'other') {
+                            opt.textContent = lang === 'en' ? 'Other' : 'أخرى';
+                            opt.value = lang === 'en' ? 'other' : 'أخرى';
+                        } else {
+                            const dept = departments.find(d => d.name_ar === opt.value);
+                            if (dept) {
+                                opt.textContent = lang === 'en' ? dept.name_en : dept.name_ar;
+                            }
+                        }
+                    }
+                });
+            } catch (e) {
+                console.error('Error translating departments:', e);
+            }
+        }
+    }
+    
+    // ترجمة قائمة الأشهر
+    const monthFilter = document.getElementById('filter-month');
+    if (monthFilter) {
+        // Translate first option (All Months)
+        if (monthFilter.options[0]) {
+            monthFilter.options[0].textContent = lang === 'en' ? 'All Months' : 'جميع الأشهر';
+        }
+        
+        if (lang === 'en') {
+            const monthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 
+                             'July', 'August', 'September', 'October', 'November', 'December'];
+            Array.from(monthFilter.options).forEach((opt, idx) => {
+                if (idx > 0 && idx <= 12) {
+                    opt.textContent = monthsEn[idx - 1];
+                }
+            });
+        } else {
+            const monthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+                             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+            Array.from(monthFilter.options).forEach((opt, idx) => {
+                if (idx > 0 && idx <= 12) {
+                    opt.textContent = monthsAr[idx - 1];
+                }
+            });
+        }
+    }
+    
+    // ترجمة قائمة السنوات
+    const yearFilter = document.getElementById('filter-year');
+    if (yearFilter && yearFilter.options[0]) {
+        yearFilter.options[0].textContent = lang === 'en' ? 'All Years' : 'جميع السنوات';
+    }
+    
+    // ترجمة قائمة الحالة
+    const statusFilter = document.getElementById('filter-status');
+    if (statusFilter) {
+        if (lang === 'en') {
+            if (statusFilter.options[0]) statusFilter.options[0].textContent = 'All Statuses';
+            if (statusFilter.options[1]) statusFilter.options[1].textContent = 'Sent';
+            if (statusFilter.options[2]) statusFilter.options[2].textContent = 'Not Sent';
+        } else {
+            if (statusFilter.options[0]) statusFilter.options[0].textContent = 'جميع الحالات';
+            if (statusFilter.options[1]) statusFilter.options[1].textContent = 'تم الإرسال';
+            if (statusFilter.options[2]) statusFilter.options[2].textContent = 'لم يتم الإرسال';
+        }
+    }
+}
+
+function translateAllElements(lang) {
+    // ترجمة أزرار الأكشن
+    const actionButtons = document.querySelectorAll('.action-btn-text h3');
+    if (lang === 'en') {
+        if (actionButtons[0]) actionButtons[0].textContent = 'Refresh Data';
+        if (actionButtons[1]) actionButtons[1].textContent = 'Export Report';
+        if (actionButtons[2]) actionButtons[2].textContent = 'Clear Data';
+        
+        const actionDescs = document.querySelectorAll('.action-btn-text p');
+        if (actionDescs[0]) actionDescs[0].textContent = 'Update view and statistics';
+        if (actionDescs[1]) actionDescs[1].textContent = 'Export all data';
+        if (actionDescs[2]) actionDescs[2].textContent = 'Delete all indicators';
+    } else {
+        if (actionButtons[0]) actionButtons[0].textContent = 'تحديث البيانات';
+        if (actionButtons[1]) actionButtons[1].textContent = 'تصدير التقرير';
+        if (actionButtons[2]) actionButtons[2].textContent = 'مسح البيانات';
+        
+        const actionDescs = document.querySelectorAll('.action-btn-text p');
+        if (actionDescs[0]) actionDescs[0].textContent = 'تحديث العرض والإحصائيات';
+        if (actionDescs[1]) actionDescs[1].textContent = 'تصدير جميع البيانات';
+        if (actionDescs[2]) actionDescs[2].textContent = 'حذف كل المؤشرات';
+    }
+    
+    // ترجمة عنوان البحث والفلترة
+    const filtersTitle = document.querySelector('.filters-title');
+    if (filtersTitle) {
+        filtersTitle.innerHTML = lang === 'en' 
+            ? '<i class="fas fa-filter"></i> Search and Filter'
+            : '<i class="fas fa-filter"></i> البحث والفلترة';
+    }
+    
+    // ترجمة تسميات الفلاتر
+    const filterLabels = document.querySelectorAll('.filter-group label');
+    if (lang === 'en') {
+        if (filterLabels[0]) filterLabels[0].innerHTML = '<i class="fas fa-building"></i> Department';
+        if (filterLabels[1]) filterLabels[1].innerHTML = '<i class="fas fa-calendar-alt"></i> Month';
+        if (filterLabels[2]) filterLabels[2].innerHTML = '<i class="fas fa-calendar"></i> Year';
+        if (filterLabels[3]) filterLabels[3].innerHTML = '<i class="fas fa-tasks"></i> Status';
+        if (filterLabels[4]) filterLabels[4].innerHTML = '<i class="fas fa-search"></i> Search';
+    } else {
+        if (filterLabels[0]) filterLabels[0].innerHTML = '<i class="fas fa-building"></i> القسم';
+        if (filterLabels[1]) filterLabels[1].innerHTML = '<i class="fas fa-calendar-alt"></i> الشهر';
+        if (filterLabels[2]) filterLabels[2].innerHTML = '<i class="fas fa-calendar"></i> السنة';
+        if (filterLabels[3]) filterLabels[3].innerHTML = '<i class="fas fa-tasks"></i> الحالة';
+        if (filterLabels[4]) filterLabels[4].innerHTML = '<i class="fas fa-search"></i> البحث';
+    }
+    
+    // ترجمة placeholder البحث
+    const searchInput = document.getElementById('filter-search');
+    if (searchInput) {
+        searchInput.placeholder = lang === 'en' 
+            ? 'Search indicators...'
+            : 'ابحث في المؤشرات...';
+    }
+    
+    // ترجمة أزرار الفلاتر
+    const filterButtons = document.querySelectorAll('.filter-actions .btn');
+    if (lang === 'en') {
+        if (filterButtons[0]) filterButtons[0].innerHTML = '<i class="fas fa-check"></i> Apply';
+        if (filterButtons[1]) filterButtons[1].innerHTML = '<i class="fas fa-times"></i> Clear';
+    } else {
+        if (filterButtons[0]) filterButtons[0].innerHTML = '<i class="fas fa-check"></i> تطبيق';
+        if (filterButtons[1]) filterButtons[1].innerHTML = '<i class="fas fa-times"></i> مسح';
+    }
+    
+    // ترجمة قوائم الفلاتر
+    const deptFilter = document.getElementById('filter-department');
+    if (deptFilter && deptFilter.options[0]) {
+        deptFilter.options[0].textContent = lang === 'en' ? 'All Departments' : 'جميع الأقسام';
+    }
+    
+    const monthFilter = document.getElementById('filter-month');
+    if (monthFilter && monthFilter.options[0]) {
+        monthFilter.options[0].textContent = lang === 'en' ? 'All Months' : 'جميع الأشهر';
+    }
+    
+    const yearFilter = document.getElementById('filter-year');
+    if (yearFilter && yearFilter.options[0]) {
+        yearFilter.options[0].textContent = lang === 'en' ? 'All Years' : 'جميع السنوات';
+    }
+    
+    const statusFilter = document.getElementById('filter-status');
+    if (statusFilter) {
+        if (statusFilter.options[0]) statusFilter.options[0].textContent = lang === 'en' ? 'All Statuses' : 'جميع الحالات';
+        if (statusFilter.options[1]) statusFilter.options[1].textContent = lang === 'en' ? 'Sent' : 'تم الإرسال';
+        if (statusFilter.options[2]) statusFilter.options[2].textContent = lang === 'en' ? 'Not Sent' : 'لم يتم الإرسال';
+    }
+    
+    // ترجمة modals
+    translateModals(lang);
+}
+
+function translateModals(lang) {
+    // ترجمة Add Indicator Modal
+    const addModalTitle = document.querySelector('#add-indicator-modal .modal-title');
+    if (addModalTitle) {
+        addModalTitle.innerHTML = lang === 'en' 
+            ? '<i class="fas fa-plus-circle"></i> Add New Indicator'
+            : '<i class="fas fa-plus-circle"></i> إضافة مؤشر جديد';
+    }
+    
+    const addModalLabels = document.querySelectorAll('#add-indicator-modal label');
+    if (lang === 'en') {
+        if (addModalLabels[0]) addModalLabels[0].innerHTML = 'Indicator Name <span class="required">*</span>';
+        if (addModalLabels[1]) addModalLabels[1].textContent = 'Additional Information About the Indicator';
+        if (addModalLabels[2]) addModalLabels[2].innerHTML = 'Attach File <span class="required">*</span>';
+    } else {
+        if (addModalLabels[0]) addModalLabels[0].innerHTML = 'اسم المؤشر <span class="required">*</span>';
+        if (addModalLabels[1]) addModalLabels[1].textContent = 'معلومات إضافية عن المؤشر';
+        if (addModalLabels[2]) addModalLabels[2].innerHTML = 'إرفاق ملف <span class="required">*</span>';
+    }
+    
+    const addModalInput = document.getElementById('new-indicator-name');
+    if (addModalInput) {
+        addModalInput.placeholder = lang === 'en' 
+            ? 'Example: Patient Satisfaction Rate'
+            : 'مثال: معدل رضا المرضى';
+    }
+    
+    const addModalInfo = document.getElementById('new-indicator-info');
+    if (addModalInfo) {
+        addModalInfo.placeholder = lang === 'en' 
+            ? 'Add detailed information, notes, or special instructions for this indicator...'
+            : 'أضف معلومات تفصيلية، ملاحظات، أو تعليمات خاصة بهذا المؤشر...';
+    }
+    
+    // ترجمة نص الملف
+    const fileSmall = document.querySelector('#add-indicator-modal small');
+    if (fileSmall) {
+        fileSmall.innerHTML = lang === 'en'
+            ? '<i class="fas fa-info-circle"></i> You can upload any type of file - Maximum: <strong>500 MB</strong>'
+            : '<i class="fas fa-info-circle"></i> يمكنك رفع أي نوع من الملفات - الحد الأقصى: <strong>500 ميجابايت</strong>';
+    }
+    
+    const addModalButtons = document.querySelectorAll('#add-indicator-modal .btn-primary, #add-indicator-modal .btn-secondary');
+    if (lang === 'en') {
+        if (addModalButtons[0]) addModalButtons[0].innerHTML = '<i class="fas fa-save"></i> Save Indicator';
+        if (addModalButtons[1]) addModalButtons[1].innerHTML = '<i class="fas fa-times"></i> Cancel';
+    } else {
+        if (addModalButtons[0]) addModalButtons[0].innerHTML = '<i class="fas fa-save"></i> حفظ المؤشر';
+        if (addModalButtons[1]) addModalButtons[1].innerHTML = '<i class="fas fa-times"></i> إلغاء';
+    }
+    
+    // ترجمة Assign Employee Modal
+    const assignModalTitle = document.querySelector('#assign-modal .modal-title');
+    if (assignModalTitle) {
+        assignModalTitle.innerHTML = lang === 'en' 
+            ? '<i class="fas fa-user-plus"></i> Assign Employee to Indicator'
+            : '<i class="fas fa-user-plus"></i> تكليف موظف بمؤشر';
+    }
+    
+    const assignModalLabels = document.querySelectorAll('#assign-modal label');
+    if (lang === 'en') {
+        if (assignModalLabels[0]) assignModalLabels[0].innerHTML = 'Indicator Name <span class="required">*</span>';
+        if (assignModalLabels[1]) assignModalLabels[1].innerHTML = 'Indicator Description';
+        if (assignModalLabels[2]) assignModalLabels[2].innerHTML = 'Assignment Duration <span class="required">*</span>';
+        if (assignModalLabels[3]) assignModalLabels[3].innerHTML = 'Assignment Start Date <span class="required">*</span>';
+        if (assignModalLabels[4]) assignModalLabels[4].innerHTML = 'Employee Email <span class="required">*</span>';
+        if (assignModalLabels[5]) assignModalLabels[5].innerHTML = '<i class="fas fa-file-pdf"></i> Attach Indicator Template (Optional)';
+    } else {
+        if (assignModalLabels[0]) assignModalLabels[0].innerHTML = 'اسم المؤشر <span class="required">*</span>';
+        if (assignModalLabels[1]) assignModalLabels[1].innerHTML = 'وصف المؤشر';
+        if (assignModalLabels[2]) assignModalLabels[2].innerHTML = 'مدة التكليف <span class="required">*</span>';
+        if (assignModalLabels[3]) assignModalLabels[3].innerHTML = 'تاريخ بدء التكليف <span class="required">*</span>';
+        if (assignModalLabels[4]) assignModalLabels[4].innerHTML = 'بريد الموظف الإلكتروني <span class="required">*</span>';
+        if (assignModalLabels[5]) assignModalLabels[5].innerHTML = '<i class="fas fa-file-pdf"></i> إرفاق نموذج المؤشر (اختياري)';
+    }
+    
+    // ترجمة قائمة مدة التكليف
+    const durationSelect = document.getElementById('assign-duration');
+    if (durationSelect) {
+        const options = durationSelect.querySelectorAll('option');
+        if (lang === 'en') {
+            if (options[0]) options[0].textContent = '-- Select Assignment Duration --';
+            if (options[1]) options[1].textContent = '1 Month';
+            if (options[2]) options[2].textContent = '3 Months';
+            if (options[3]) options[3].textContent = '6 Months';
+            if (options[4]) options[4].textContent = '1 Year';
+        } else {
+            if (options[0]) options[0].textContent = '-- اختر مدة التكليف --';
+            if (options[1]) options[1].textContent = 'شهر واحد';
+            if (options[2]) options[2].textContent = '3 أشهر';
+            if (options[3]) options[3].textContent = '6 أشهر';
+            if (options[4]) options[4].textContent = 'سنة كاملة';
+        }
+    }
+    
+    const assignModalButtons = document.querySelectorAll('#assign-modal .btn-primary, #assign-modal .btn-secondary');
+    if (lang === 'en') {
+        if (assignModalButtons[0]) assignModalButtons[0].innerHTML = '<i class="fas fa-paper-plane"></i> Send Assignment';
+        if (assignModalButtons[1]) assignModalButtons[1].innerHTML = '<i class="fas fa-times"></i> Cancel';
+    } else {
+        if (assignModalButtons[0]) assignModalButtons[0].innerHTML = '<i class="fas fa-paper-plane"></i> إرسال التكليف';
+        if (assignModalButtons[1]) assignModalButtons[1].innerHTML = '<i class="fas fa-times"></i> إلغاء';
+    }
+    
+    // ترجمة placeholder  للحقول النصية
+    const indicatorNameInput = document.getElementById('assign-indicator-name');
+    const indicatorDescInput = document.getElementById('assign-indicator-desc');
+    if (indicatorNameInput) {
+        indicatorNameInput.placeholder = lang === 'en' ? 'e.g., Patient Satisfaction Rate' : 'مثال: معدل رضا المرضى';
+    }
+    if (indicatorDescInput) {
+        indicatorDescInput.placeholder = lang === 'en' ? 'Add a detailed description for the indicator (optional)...' : 'أضف وصفاً تفصيلياً للمؤشر (اختياري)...';
+    }
+    
+    // ترجمة View Modal
+    const viewModalTitle = document.querySelector('#view-modal .modal-title');
+    if (viewModalTitle) {
+        viewModalTitle.innerHTML = lang === 'en' 
+            ? '<i class="fas fa-eye"></i> Indicator Details'
+            : '<i class="fas fa-eye"></i> تفاصيل المؤشر';
+    }
+}
+
+function translateDisplayedData(lang) {
+    // ترجمة جميع العناصر
+    translateAllElements(lang);
+    
+    // إعادة رسم البطاقات والجدول مع الترجمة
+    renderMobileCards();
+    renderDesktopTable();
+}
+
+// تحميل اللغة عند بدء الصفحة
+window.addEventListener('DOMContentLoaded', function() {
+    const savedLang = localStorage.getItem('managerLanguage');
+    if (savedLang === 'en') {
+        toggleManagerLanguage();
+    }
+});
+
+// ==================== Auto Refresh ====================
+// Auto refresh every 30 seconds to catch new employee submissions
+setInterval(function() {
+    const currentTotal = allIndicators.length;
+    const storedIndicators = JSON.parse(localStorage.getItem('indicators')) || [];
+    
+    if (storedIndicators.length !== currentTotal) {
+        console.log('🔔 اكتشاف بيانات جديدة - تحديث تلقائي');
+        loadIndicators();
+        if (filteredIndicators.length === allIndicators.length) {
+            renderMobileCards();
+            renderDesktopTable();
+        }
+    }
+}, 30000);
+
+// ==================== Add Indicator Modal ====================
+function openAddIndicatorModal() {
+    const modal = document.getElementById('add-indicator-modal');
+    modal.classList.add('active');
+    document.getElementById('add-indicator-form').reset();
+}
+
+function closeAddIndicatorModal() {
+    document.getElementById('add-indicator-modal').classList.remove('active');
+}
+
+function addNewIndicator(event) {
+    event.preventDefault();
+    
+    const name = document.getElementById('new-indicator-name').value.trim();
+    const info = document.getElementById('new-indicator-info').value.trim();
+    const fileInput = document.getElementById('new-indicator-file');
+    const file = fileInput.files[0];
+    
+    // التحقق من حجم الملف (500 ميجابايت)
+    const maxSize = 500 * 1024 * 1024; // 500 MB
+    if (file && file.size > maxSize) {
+        const currentLang = document.documentElement.lang || 'ar';
+        const errorMsg = currentLang === 'ar' 
+            ? `⚠️ حجم الملف كبير جداً!\n\nالحد الأقصى: 500 ميجابايت\nحجم الملف الحالي: ${(file.size / 1024 / 1024).toFixed(2)} ميجابايت\n\nالرجاء اختيار ملف أصغر.`
+            : `⚠️ File size too large!\n\nMaximum: 500 MB\nCurrent file size: ${(file.size / 1024 / 1024).toFixed(2)} MB\n\nPlease select a smaller file.`;
+        alert(errorMsg);
+        return;
+    }
+    
+    // إنشاء كائن المؤشر الجديد
+    const fileSizeMB = file ? (file.size / 1024 / 1024).toFixed(2) : 0;
+    const fileSizeDisplay = file ? (fileSizeMB >= 1 ? fileSizeMB + ' MB' : (file.size / 1024).toFixed(2) + ' KB') : 'N/A';
+    
+    const newIndicator = {
+        id: Date.now().toString(),
+        name: name,
+        info: info || 'لا توجد معلومات إضافية',
+        fileName: file ? file.name : 'لا يوجد ملف',
+        fileSize: fileSizeDisplay,
+        fileType: file ? (file.type || 'غير محدد') : 'N/A',
+        addedBy: 'المدير',
+        addedAt: new Date().toISOString(),
+        type: 'manager-added',
+        status: 'active'
+    };
+    
+    // حفظ في localStorage
+    let managerIndicators = JSON.parse(localStorage.getItem('managerIndicators')) || [];
+    managerIndicators.push(newIndicator);
+    localStorage.setItem('managerIndicators', JSON.stringify(managerIndicators));
+    
+    console.log('✅ تم إضافة مؤشر جديد:', name);
+    
+    const currentLang = document.documentElement.lang || 'ar';
+    const successMsg = currentLang === 'ar' 
+        ? `✅ تم إضافة المؤشر بنجاح!
+
+اسم المؤشر: ${name}
+${file ? 'اسم الملف: ' + file.name + '\nحجم الملف: ' + fileSizeDisplay : 'لم يتم إرفاق ملف'}`
+        : `✅ Indicator added successfully!
+
+Indicator Name: ${name}
+${file ? 'File Name: ' + file.name + '\nFile Size: ' + fileSizeDisplay : 'No file attached'}`;
+    
+    alert(successMsg);
+    
+    // إعادة تعيين النموذج
+    document.getElementById('add-indicator-form').reset();
+    closeAddIndicatorModal();
+    
+    // إعادة تحميل البيانات لعرض المؤشر الجديد
+    loadIndicators();
+}
+
+// ==================== Assign Employee Modal ====================
+function openAssignModal() {
+    const modal = document.getElementById('assign-modal');
+    modal.classList.add('active');
+    
+    // Set default date (today)
+    const today = new Date();
+    document.getElementById('assign-start-date').value = today.toISOString().split('T')[0];
+    
+    // Reset form
+    document.getElementById('assign-form').reset();
+}
+
+function closeAssignModal() {
+    document.getElementById('assign-modal').classList.remove('active');
+}
+
+// Function removed - no longer needed
+
+async function assignEmployeeToIndicator(event) {
+    event.preventDefault();
+    
+    const indicatorName = document.getElementById('assign-indicator-name').value.trim();
+    const indicatorDesc = document.getElementById('assign-indicator-desc').value.trim();
+    const duration = document.getElementById('assign-duration').value;
+    const startDate = document.getElementById('assign-start-date').value;
+    const username = document.getElementById('assign-employee-username').value.trim();
+    const employeeEmail = username + '@moh.gov.sa';
+    const templateFile = document.getElementById('assign-template-file').files[0];
+    
+    // Calculate end date based on duration
+    const start = new Date(startDate);
+    const endDate = new Date(start);
+    endDate.setMonth(endDate.getMonth() + parseInt(duration));
+    const endDateStr = endDate.toISOString().split('T')[0];
+    
+    // Create assignment object
+    const assignment = {
+        id: Date.now().toString(),
+        indicatorName: indicatorName,
+        indicatorDescription: indicatorDesc || 'لا يوجد وصف',
+        duration: duration,
+        durationText: duration == '1' ? 'شهر واحد' : duration == '3' ? '3 أشهر' : duration == '6' ? '6 أشهر' : 'سنة كاملة',
+        startDate: startDate,
+        endDate: endDateStr,
+        employeeEmail: employeeEmail,
+        employeeUsername: username,
+        assignedBy: 'المدير',
+        assignedAt: new Date().toISOString(),
+        status: 'pending',
+        notificationSent: false,
+        hasTemplate: templateFile ? true : false,
+        templateName: templateFile ? templateFile.name : null,
+        templateSize: templateFile ? templateFile.size : null,
+        templateData: null
+    };
+    
+    // إذا كان هناك ملف، تحويله إلى Base64
+    if (templateFile) {
+        try {
+            const reader = new FileReader();
+            const templateDataPromise = new Promise((resolve, reject) => {
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+            });
+            
+            reader.readAsDataURL(templateFile);
+            assignment.templateData = await templateDataPromise;
+            
+            console.log('✅ تم تحويل النموذج إلى Base64 (' + (assignment.templateData.length / 1024).toFixed(2) + ' KB)');
+        } catch (error) {
+            console.error('❌ فشل تحويل الملف:', error);
+            alert('❌ فشل قراءة ملف النموذج. الرجاء المحاولة مرة أخرى.');
+            return;
+        }
+    }
+    
+    // Save to localStorage
+    let assignments = JSON.parse(localStorage.getItem('employeeAssignments')) || [];
+    assignments.push(assignment);
+    localStorage.setItem('employeeAssignments', JSON.stringify(assignments));
+    
+    // Send Email via EmailJS
+    sendAssignmentEmail(assignment);
+    
+    // Create internal notification with template
+    createInternalNotification(assignment);
+    
+    console.log('✅ تم إنشاء التكليف:', assignment);
+    
+    closeAssignModal();
+}
+
+// ==================== Send Email via EmailJS ====================
+function sendAssignmentEmail(assignment) {
+    // EmailJS template parameters
+    const templateParams = {
+        to_email: assignment.employeeEmail,
+        to_name: assignment.employeeUsername,
+        indicator_name: assignment.indicatorName,
+        indicator_description: assignment.indicatorDescription,
+        duration: assignment.durationText,
+        start_date: assignment.startDate,
+        end_date: assignment.endDate,
+        assigned_at: new Date(assignment.assignedAt).toLocaleString('ar-SA')
+    };
+    
+    // Send email using EmailJS
+    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+        .then(function(response) {
+            console.log('✅ تم إرسال البريد الإلكتروني بنجاح!', response.status, response.text);
+            
+            // Update assignment status
+            let assignments = JSON.parse(localStorage.getItem('employeeAssignments')) || [];
+            const assignmentIndex = assignments.findIndex(a => a.id === assignment.id);
+            if (assignmentIndex !== -1) {
+                assignments[assignmentIndex].notificationSent = true;
+                localStorage.setItem('employeeAssignments', JSON.stringify(assignments));
+            }
+            
+            alert('✅ تم إرسال التكليف بنجاح!\\n\\nتم إرسال بريد إلكتروني إلى: ' + assignment.employeeEmail + '\\n\\nاسم المؤشر: ' + assignment.indicatorName + '\\nالمدة: ' + assignment.durationText);
+        }, function(error) {
+            console.error('❌ فشل إرسال البريد الإلكتروني:', error);
+            alert('⚠️ تم حفظ التكليف ولكن فشل إرسال البريد الإلكتروني\\n\\nالرجاء التأكد من إعدادات EmailJS\\n\\nتم حفظ إشعار داخلي للموظف في النظام.');
+        });
+}
+
+// ==================== Create Internal Notification ====================
+function createInternalNotification(assignment) {
+    let notifications = JSON.parse(localStorage.getItem('employeeNotifications')) || [];
+    
+    const notification = {
+        id: Date.now().toString(),
+        assignmentId: assignment.id,
+        employeeEmail: assignment.employeeEmail,
+        employeeUsername: assignment.employeeUsername,
+        title: '📢 تكليف جديد: ' + assignment.indicator,
+        message: 'تم تكليفك بإدخال بيانات المؤشر التالي:\\n\\nالقسم: ' + assignment.department + '\\nالمؤشر: ' + assignment.indicator + '\\nالفترة: من ' + assignment.startDate + ' إلى ' + assignment.endDate,
+        department: assignment.department,
+        indicator: assignment.indicator,
+        startDate: assignment.startDate,
+        endDate: assignment.endDate,
+        createdAt: new Date().toISOString(),
+        read: false,
+        type: 'assignment',
+        // إضافة معلومات النموذج
+        hasTemplate: assignment.hasTemplate,
+        templateName: assignment.templateName,
+        templateSize: assignment.templateSize,
+        templateData: assignment.templateData
+    };
+    
+    notifications.push(notification);
+    localStorage.setItem('employeeNotifications', JSON.stringify(notifications));
+    
+    console.log('🔔 تم إنشاء إشعار داخلي للموظف:', assignment.employeeUsername);
+    if (assignment.hasTemplate) {
+        console.log('📎 مع نموذج مرفق:', assignment.templateName);
+    }
+}
+
+// ==================== تهيئة المزامنة مع السيرفر ====================
+document.addEventListener('DOMContentLoaded', function() {
+    // التحقق من تسجيل الدخول
+    const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+    const userRole = sessionStorage.getItem('userRole');
+    
+    if (isLoggedIn !== 'true' || userRole !== 'manager') {
+        alert('يجب تسجيل الدخول كمدير أولاً');
+        window.location.href = 'manager-login.html';
+        return;
+    }
+    
+    // 🌐 تفعيل المزامنة التلقائية مع السيرفر
+    if (typeof ServerStorage !== 'undefined') {
+        console.log('🌐 تفعيل المزامنة التلقائية مع السيرفر...');
+        
+        // مزامنة أولية
+        ServerStorage.syncFromServer().then(() => {
+            console.log('✅ تمت المزامنة الأولية من السيرفر');
+        }).catch(err => {
+            console.log('⚠️ لم يتم الاتصال بالسيرفر، استخدام البيانات المحلية');
+        });
+        
+        // تفعيل المزامنة التلقائية كل 5 دقائق
+        ServerStorage.enableAutoSync(5);
+    }
+});
+    </script>
+    
+    <!-- تحميل نظام حفظ البيانات على السيرفر -->
+    <script src="js/server-storage.js"></script>
+    
+</body>
+</html>

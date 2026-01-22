@@ -1,0 +1,142 @@
+# ========================================
+# Robots.txt - نظام مستشفى بلسمر العام
+# Hospital BalSamr Indicator Tracking System
+# Version: 11.3.3
+# Date: 2025-12-09
+# ========================================
+
+# هذا الملف يمنع محركات البحث من فهرسة النظام
+# This file prevents search engines from indexing the system
+# للحفاظ على خصوصية وأمان البيانات الطبية
+# To maintain privacy and security of medical data
+
+# ========================================
+# منع جميع محركات البحث
+# Block all search engines
+# ========================================
+
+User-agent: *
+Disallow: /
+
+# ========================================
+# منع محركات البحث الشهيرة بشكل صريح
+# Explicitly block major search engines
+# ========================================
+
+# Google
+User-agent: Googlebot
+Disallow: /
+
+User-agent: Googlebot-Image
+Disallow: /
+
+User-agent: Googlebot-Mobile
+Disallow: /
+
+# Bing
+User-agent: Bingbot
+Disallow: /
+
+User-agent: MSNBot
+Disallow: /
+
+# Yahoo
+User-agent: Slurp
+Disallow: /
+
+# Yandex (Russian search engine)
+User-agent: Yandex
+Disallow: /
+
+# Baidu (Chinese search engine)
+User-agent: Baiduspider
+Disallow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Disallow: /
+
+# ========================================
+# منع أدوات الأرشفة
+# Block archiving tools
+# ========================================
+
+# Internet Archive
+User-agent: ia_archiver
+Disallow: /
+
+# Alexa
+User-agent: ia_archiver-web.archive.org
+Disallow: /
+
+# ========================================
+# منع أدوات الكشط (Scraping)
+# Block scraping bots
+# ========================================
+
+User-agent: Scrapy
+Disallow: /
+
+User-agent: WebReaper
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: Offline Explorer
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /
+
+User-agent: Microsoft.URL.Control
+Disallow: /
+
+User-agent: EmailCollector
+Disallow: /
+
+User-agent: EmailSiphon
+Disallow: /
+
+User-agent: EmailWolf
+Disallow: /
+
+User-agent: ExtractorPro
+Disallow: /
+
+# ========================================
+# ملاحظات مهمة
+# Important Notes
+# ========================================
+
+# هذا النظام للاستخدام الداخلي فقط
+# This system is for internal use only
+# 
+# جميع البيانات سرية وخاصة بمستشفى بلسمر العام
+# All data is confidential and belongs to BalSamr General Hospital
+#
+# أي محاولة للوصول غير المصرح به تعتبر مخالفة قانونية
+# Any unauthorized access attempt is considered a legal violation
+
+# ========================================
+# Sitemap (معطل)
+# Sitemap (disabled)
+# ========================================
+
+# Sitemap: https://your-domain.com/sitemap.xml
+# (Sitemap معطل لأن النظام داخلي وليس عام)
+
+# ========================================
+# معدل الزحف (Crawl-delay)
+# Crawl delay (additional protection)
+# ========================================
+
+# في حال أي بوت تجاوز القيود، اجعله بطيئاً جداً
+# If any bot bypasses restrictions, slow it down significantly
+
+User-agent: *
+Crawl-delay: 10000
+
+# ========================================
+# النهاية - End of robots.txt
+# ========================================

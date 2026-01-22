@@ -1,0 +1,300 @@
+/**
+ * فلاتر مدمجة احترافية - Compact Filters
+ * تصميم مصغر بألوان هادئة باردة
+ */
+
+/* ==================== قسم الفلاتر المدمجة ==================== */
+
+.compact-filters-section {
+    margin-top: 20px;
+    max-width: 100%;
+}
+
+/* ==================== Accordion Header ==================== */
+
+.filters-accordion {
+    background: #ffffff;
+    border: 1px solid #e0f2fe;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(14, 165, 233, 0.08);
+}
+
+.filters-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s ease;
+    list-style: none;
+}
+
+.filters-header::-webkit-details-marker {
+    display: none;
+}
+
+.filters-header:hover {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+}
+
+.filters-header i:first-child {
+    color: #0284c7;
+    margin-left: 8px;
+    font-size: 1rem;
+}
+
+.filters-header span {
+    font-weight: 600;
+    color: #0c4a6e;
+    font-size: 0.9rem;
+    flex: 1;
+}
+
+.accordion-icon {
+    color: #0369a1;
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+details[open] .accordion-icon {
+    transform: rotate(180deg);
+}
+
+/* ==================== محتوى الفلاتر ==================== */
+
+.filters-content {
+    padding: 16px;
+    background: #f8fafc;
+    border-top: 1px solid #e0f2fe;
+}
+
+/* ==================== شبكة الفلاتر المدمجة ==================== */
+
+.compact-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* ==================== عناصر الإدخال المدمجة ==================== */
+
+.compact-select,
+.compact-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0c4a6e;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.compact-select:focus,
+.compact-input:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.compact-select:hover,
+.compact-input:hover {
+    border-color: #7dd3fc;
+}
+
+/* ==================== أزرار الفلاتر المدمجة ==================== */
+
+.compact-filter-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-compact {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.btn-compact i {
+    font-size: 0.85rem;
+}
+
+/* زر البحث - أزرق بارد */
+.btn-compact-primary {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: white;
+}
+
+.btn-compact-primary:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+}
+
+/* زر إعادة التعيين - رمادي فاتح */
+.btn-compact-secondary {
+    background: #e0f2fe;
+    color: #0c4a6e;
+}
+
+.btn-compact-secondary:hover {
+    background: #bae6fd;
+    transform: translateY(-1px);
+}
+
+/* زر Excel - فيروزي */
+.btn-compact-success {
+    background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+    color: white;
+}
+
+.btn-compact-success:hover {
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(20, 184, 166, 0.3);
+}
+
+/* زر PDF - أزرق فاتح */
+.btn-compact-info {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+}
+
+.btn-compact-info:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.btn-compact:active {
+    transform: translateY(0);
+}
+
+/* ==================== الوضع الداكن ==================== */
+
+body.dark-mode .filters-accordion {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .filters-header {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+body.dark-mode .filters-header:hover {
+    background: linear-gradient(135deg, #334155 0%, #475569 100%);
+}
+
+body.dark-mode .filters-header i:first-child,
+body.dark-mode .accordion-icon {
+    color: #60a5fa;
+}
+
+body.dark-mode .filters-header span {
+    color: #e0f2fe;
+}
+
+body.dark-mode .filters-content {
+    background: #0f172a;
+    border-top-color: #334155;
+}
+
+body.dark-mode .compact-select,
+body.dark-mode .compact-input {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e0f2fe;
+}
+
+body.dark-mode .compact-select:focus,
+body.dark-mode .compact-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+body.dark-mode .compact-select:hover,
+body.dark-mode .compact-input:hover {
+    border-color: #475569;
+}
+
+body.dark-mode .btn-compact-secondary {
+    background: #334155;
+    color: #bae6fd;
+}
+
+body.dark-mode .btn-compact-secondary:hover {
+    background: #475569;
+}
+
+/* ==================== Responsive Design ==================== */
+
+@media (max-width: 768px) {
+    .compact-filters-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    
+    .compact-filter-actions {
+        flex-direction: column;
+    }
+    
+    .btn-compact {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .filters-header {
+        padding: 10px 14px;
+    }
+    
+    .filters-header span {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .filters-content {
+        padding: 12px;
+    }
+    
+    .compact-select,
+    .compact-input {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .btn-compact {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+    }
+}
+
+/* ==================== أنيميشن سلس ==================== */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+    }
+}
+
+details[open] .filters-content {
+    animation: slideDown 0.3s ease-out;
+}

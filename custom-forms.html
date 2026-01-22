@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>النماذج المخصصة - مستشفى بلسمر العام</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/manager-styles.css">
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        :root {
+            --primary-color: #701a30;
+            --secondary-color: #881337;
+            --success-color: #10b981;
+            --danger-color: #9f1239;
+            --warning-color: #f59e0b;
+            --navy-blue: #701a30;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            padding: 8px;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-title p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-header:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title h2 {
+            color: var(--navy-blue);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        /* Action Cards */
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-color: var(--secondary-color);
+        }
+
+        .action-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .action-card h3 {
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card p {
+            color: #6b7280;
+        }
+
+        /* Forms Grid */
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .form-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .form-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .form-card-title {
+            flex: 1;
+        }
+
+        .form-card-title h3 {
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-card-title p {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .form-card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-icon:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-icon.danger {
+            color: var(--danger-color);
+        }
+
+        .btn-icon.danger:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .form-card-info {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .info-item i {
+            color: var(--secondary-color);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--navy-blue);
+            font-weight: 600;
+        }
+
+        .required {
+            color: var(--danger-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--navy-blue) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 1rem;
+            background: #f3f4f6;
+            color: #374151;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6b7280;
+        }
+
+        .empty-state i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            /* Header */
+            .header {
+                padding: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 0.75rem;
+                text-align: center;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .logo-img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .header-title h1 {
+                font-size: 1.2rem;
+            }
+
+            .header-title p {
+                font-size: 0.85rem;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-header {
+                padding: 0.6rem 0.8rem;
+                font-size: 1rem;
+            }
+
+            /* Main Container */
+            .main-container {
+                padding: 0 1rem;
+                margin: 1rem auto;
+            }
+
+            /* Page Title */
+            .page-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .page-title p {
+                font-size: 1rem;
+            }
+
+            /* Action Cards */
+            .action-cards {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .action-card {
+                padding: 1.5rem;
+            }
+
+            .action-card-icon {
+                font-size: 2.5rem;
+            }
+
+            .action-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .action-card p {
+                font-size: 0.9rem;
+            }
+
+            /* Forms Grid */
+            .forms-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .form-card {
+                padding: 1rem;
+            }
+
+            .form-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-card-actions {
+                margin-top: 0.5rem;
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            /* Modal */
+            .modal-content {
+                width: 95%;
+                max-width: 100%;
+                margin: 1rem;
+            }
+
+            .modal-header {
+                padding: 1rem;
+            }
+
+            .modal-title {
+                font-size: 1.1rem;
+            }
+
+            .modal-body {
+                padding: 1rem;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+
+            .form-group label {
+                font-size: 0.95rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.6rem;
+                font-size: 0.95rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                padding: 0.85rem;
+                font-size: 0.95rem;
+            }
+
+            /* Empty State */
+            .empty-state {
+                padding: 2rem 1rem;
+            }
+
+            .empty-state i {
+                font-size: 3rem;
+            }
+
+            .empty-state h3 {
+                font-size: 1.2rem;
+            }
+
+            .empty-state p {
+                font-size: 0.95rem;
+            }
+
+            /* Form Card Info */
+            .form-card-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .info-item {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Extra Small Devices */
+        @media (max-width: 480px) {
+            .header-title h1 {
+                font-size: 1rem;
+            }
+
+            .header-title p {
+                font-size: 0.8rem;
+            }
+
+            .page-title h2 {
+                font-size: 1.3rem;
+            }
+
+            .action-card {
+                padding: 1.25rem;
+            }
+
+            .action-card-icon {
+                font-size: 2rem;
+            }
+
+            .action-card h3 {
+                font-size: 1rem;
+            }
+
+            .action-card p {
+                font-size: 0.85rem;
+            }
+
+            .btn-header {
+                padding: 0.5rem 0.7rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        body.dark-mode .main-container {
+            background: transparent;
+        }
+
+        body.dark-mode .page-title h2,
+        body.dark-mode .page-title p {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .action-card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        body.dark-mode .action-card h3 {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .action-card p {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .action-card-icon {
+            color: #60a5fa;
+        }
+
+        body.dark-mode .form-card {
+            background: #1e293b;
+            border-color: #334155;
+        }
+
+        body.dark-mode .form-card-title h3 {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .form-card-title p {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .info-item {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .modal-content {
+            background: #1e293b;
+        }
+
+        body.dark-mode .modal-body {
+            background: #1e293b;
+        }
+
+        body.dark-mode .form-group label {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea,
+        body.dark-mode .form-group select {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .form-group input:focus,
+        body.dark-mode .form-group textarea:focus,
+        body.dark-mode .form-group select:focus {
+            background: #1e293b;
+            border-color: #10b981;
+        }
+
+        body.dark-mode .empty-state {
+            color: #94a3b8;
+        }
+
+        body.dark-mode .empty-state h3 {
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Check -->
+    <script>
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+        const userRole = sessionStorage.getItem('userRole');
+        
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'forms-login.html';
+        }
+        
+        if (userRole !== 'forms') {
+            window.location.href = 'forms-login.html';
+        }
+    </script>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="images/logo.png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+                <div class="header-title">
+                    <h1><i class="fas fa-file-alt"></i> النماذج المخصصة</h1>
+                    <p>مستشفى بلسمر العام</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="change-password-btn" class="btn-header" title="تغيير كلمة المرور" onclick="window.location.href='change-password.html'">
+                    <i class="fas fa-key"></i>
+                </button>
+                <button id="dark-mode-toggle" class="btn-header" title="الوضع الداكن" onclick="toggleDarkMode()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="language-toggle" class="btn-header" title="تغيير اللغة / Change Language" onclick="toggleLanguage()">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button id="logout-btn" class="btn-header" title="تسجيل الخروج" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h2>🎯 نظام النماذج المخصصة</h2>
+            <p>إنشاء وإدارة النماذج المخصصة لجميع أنواع المؤشرات</p>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="action-cards">
+            <!-- بطاقة 1: مكتبة النماذج - عرض جميع النماذج -->
+            <div class="action-card" data-card-id="1" onclick="window.location.href='forms-library.html'">
+                <div class="action-card-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>مكتبة النماذج</h3>
+                <p>عرض وتصفح جميع النماذج المتاحة</p>
+            </div>
+
+            <!-- بطاقة 2: إضافة نموذج جديد -->
+            <div class="action-card" data-card-id="2" onclick="openCreateFormModal()">
+                <div class="action-card-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <h3>إضافة نموذج جديد</h3>
+                <p>إضافة نموذج جديد إلى المكتبة</p>
+            </div>
+
+            <!-- بطاقة 3: تعبئة البيانات -->
+            <div class="action-card" data-card-id="3" onclick="openFillFormModal()">
+                <div class="action-card-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>تعبئة البيانات</h3>
+                <p>تعبئة بيانات نموذج موجود</p>
+            </div>
+
+            <!-- بطاقة 4: النماذج المعبأة - عرض النماذج المكتملة -->
+            <div class="action-card" data-card-id="4" onclick="window.location.href='filled-forms.html'">
+                <div class="action-card-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <h3>النماذج المعبأة</h3>
+                <p>عرض وإدارة النماذج المكتملة</p>
+            </div>
+        </div>
+
+        <!-- Forms Grid (Hidden - Only 4 cards should be visible) -->
+        <div id="forms-container" style="display: none;">
+            <!-- No forms should be displayed on this page -->
+        </div>
+    </main>
+
+    <!-- Create Form Modal -->
+    <div class="modal" id="create-form-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-plus"></i> إضافة نموذج جديد</h3>
+                <button class="modal-close" onclick="closeCreateFormModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="create-form-form">
+                    <div class="form-group">
+                        <label for="form-name">اسم النموذج <span class="required">*</span></label>
+                        <input type="text" id="form-name" required placeholder="مثال: مؤشرات الأداء السنوية">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-description">وصف النموذج</label>
+                        <textarea id="form-description" rows="3" placeholder="وصف تفصيلي للنموذج..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-type">نوع التكرار <span class="required">*</span></label>
+                        <select id="form-type" required>
+                            <option value="">-- اختر نوع التكرار --</option>
+                            <option value="monthly">شهري</option>
+                            <option value="quarterly">ربع سنوي</option>
+                            <option value="semi-annual">نصف سنوي</option>
+                            <option value="annual">سنوي</option>
+                            <option value="custom">مخصص</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="form-template">رفع ملف النموذج (اختياري)</label>
+                        <input type="file" id="form-template" accept=".pdf,.xlsx,.xls,.doc,.docx,.csv,.txt">
+                        <small style="display: block; margin-top: 0.5rem; color: #6b7280;">
+                            <i class="fas fa-info-circle"></i> اختياري: يمكنك رفع ملف نموذج (PDF, Excel, Word, CSV, TXT)
+                        </small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> حفظ النموذج
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="closeCreateFormModal()">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fill Form Modal -->
+    <div class="modal" id="fill-form-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="fas fa-edit"></i> تعبئة البيانات</h3>
+                <button class="modal-close" onclick="closeFillFormModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="fill-form-form" onsubmit="fillFormData(event); return false;">
+                    <div class="form-group">
+                        <label for="select-form">اختر النموذج <span class="required">*</span></label>
+                        <select id="select-form" required onchange="loadFormTemplate()">
+                            <option value="">-- اختر النموذج --</option>
+                        </select>
+                    </div>
+
+                    <div id="form-template-info" style="display: none; margin-bottom: 1rem; padding: 1rem; background: #fef8f3; border-radius: 10px; border-right: 4px solid #701a30;">
+                        <p style="color: #701a30; font-weight: 600; margin-bottom: 0.5rem;">
+                            <i id="template-icon" class="fas fa-file"></i> <span id="template-name"></span>
+                        </p>
+                        <button type="button" class="btn-primary" onclick="downloadTemplate()" style="width: auto; padding: 0.5rem 1rem;">
+                            <i class="fas fa-download"></i> تحميل النموذج
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ministerial-username">اسم المستخدم الوزاري <span class="required">*</span></label>
+                        <input type="text" id="ministerial-username" required placeholder="أدخل اسم المستخدم الوزاري...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fill-month">الشهر <span class="required">*</span></label>
+                        <select id="fill-month" required>
+                            <option value="">-- اختر الشهر --</option>
+                            <option value="01">يناير</option>
+                            <option value="02">فبراير</option>
+                            <option value="03">مارس</option>
+                            <option value="04">أبريل</option>
+                            <option value="05">مايو</option>
+                            <option value="06">يونيو</option>
+                            <option value="07">يوليو</option>
+                            <option value="08">أغسطس</option>
+                            <option value="09">سبتمبر</option>
+                            <option value="10">أكتوبر</option>
+                            <option value="11">نوفمبر</option>
+                            <option value="12">ديسمبر</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fill-year">السنة <span class="required">*</span></label>
+                        <select id="fill-year" required>
+                            <option value="">-- اختر السنة --</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fill-file">رفع ملف البيانات المعبأة <span class="required">*</span></label>
+                        <input type="file" id="fill-file" accept=".pdf,.xlsx,.xls,.csv,.doc,.docx,.txt,.zip,.rar,.7z" required>
+                        <small style="display: block; margin-top: 0.5rem; color: #6b7280;">
+                            <i class="fas fa-paperclip"></i> إلزامي: رفع ملف بيانات معبأة (PDF, Excel, Word, CSV, TXT, ZIP)
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fill-notes">بيانات إضافية (اختياري)</label>
+                        <textarea id="fill-notes" rows="3" placeholder="أدخل أي بيانات أو معلومات إضافية..."></textarea>
+                        <small style="display: block; margin-top: 0.5rem; color: #6b7280;">
+                            <i class="fas fa-info-circle"></i> هذا الحقل اختياري - يمكنك تركه فارغاً
+                        </small>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> حفظ البيانات
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="closeFillFormModal()">
+                            <i class="fas fa-times"></i> إلغاء
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- All JavaScript functionality - Updated v28.1 -->
+    <script src="js/custom-forms-v33-WORKING.js?v=33.1"></script>
+    
+    <!-- تحميل نظام حفظ البيانات على السيرفر -->
+    <script src="js/server-storage.js"></script>
+    
+    <!-- Debug: Check if functions are exported -->
+    <script>
+    window.addEventListener('load', function() {
+        console.log('=== 🔍 فحص تصدير الدوال ===');
+        console.log('typeof window.createNewForm:', typeof window.createNewForm);
+        console.log('typeof window.fillFormData:', typeof window.fillFormData);
+        console.log('typeof window.toggleLanguage:', typeof window.toggleLanguage);
+        
+        if (typeof window.createNewForm === 'function') {
+            console.log('✅ createNewForm متاح ويعمل!');
+        } else {
+            console.error('❌ createNewForm غير متاح!');
+        }
+    });
+    </script>
+</body>
+</html>

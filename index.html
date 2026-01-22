@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>نظام متابعة مؤشرات مستشفى بلسمر العام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+            animation: wave 15s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+        }
+
+        .logo i {
+            font-size: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 20px;
+            font-weight: 300;
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            padding-top: 10px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            text-align: right;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease;
+            animation-fill-mode: both;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            min-width: 70px;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .card-icon i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+            display: none;
+        }
+
+        .btn {
+            display: none;
+        }
+
+        /* Card colors */
+        .card.employee .card-icon {
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            box-shadow: 0 15px 40px rgba(20, 184, 166, 0.4);
+        }
+
+        .card.employee:hover .card-icon {
+            box-shadow: 0 20px 50px rgba(20, 184, 166, 0.5);
+        }
+
+        .card.employee .btn {
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.3);
+        }
+
+        .card.employee .btn:hover {
+            box-shadow: 0 15px 40px rgba(20, 184, 166, 0.4);
+        }
+
+        .card.employee .card-title {
+            color: #14b8a6;
+        }
+
+        .card.manager .card-icon {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 100%);
+            box-shadow: 0 15px 40px rgba(30, 58, 95, 0.2);
+        }
+
+        .card.manager:hover .card-icon {
+            box-shadow: 0 20px 50px rgba(30, 58, 95, 0.25);
+        }
+
+        .card.manager .btn {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 100%);
+            box-shadow: 0 10px 30px rgba(30, 58, 95, 0.12);
+        }
+
+        .card.manager .btn:hover {
+            box-shadow: 0 15px 40px rgba(30, 58, 95, 0.2);
+        }
+
+        .card.manager .card-title {
+            color: #2d4a6f;
+        }
+
+        .card.forms .card-icon {
+            background: linear-gradient(135deg, #701a30 0%, #881337 100%);
+            box-shadow: 0 15px 40px rgba(112, 26, 48, 0.18);
+        }
+
+        .card.forms:hover .card-icon {
+            box-shadow: 0 20px 50px rgba(112, 26, 48, 0.22);
+        }
+
+        .card.forms .btn {
+            background: linear-gradient(135deg, #701a30 0%, #881337 100%);
+            box-shadow: 0 10px 30px rgba(112, 26, 48, 0.1);
+        }
+
+        .card.forms .btn:hover {
+            box-shadow: 0 15px 40px rgba(112, 26, 48, 0.18);
+        }
+
+        .card.forms .card-title {
+            color: #881337;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        /* Language Toggle Button */
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e3a8a;
+        }
+
+        .language-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .language-toggle:active {
+            transform: translateY(0);
+        }
+
+        .language-toggle i {
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .language-toggle {
+                top: 15px;
+                left: 15px;
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .header {
+                margin-bottom: 30px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .header p {
+                font-size: 15px;
+            }
+
+            .logo {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 20px;
+            }
+
+            .cards-container {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                padding: 0;
+            }
+
+            .card {
+                padding: 20px 15px;
+                border-radius: 15px;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                text-align: right;
+                gap: 15px;
+            }
+
+            .card-icon {
+                width: 60px;
+                height: 60px;
+                min-width: 60px;
+                margin: 0;
+                border-radius: 15px;
+            }
+
+            .card-icon i {
+                font-size: 28px;
+            }
+
+            .card-content {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .card-title {
+                font-size: 18px;
+                margin: 0;
+            }
+
+            .card-description {
+                font-size: 13px;
+                margin: 0;
+                display: none;
+            }
+
+            .btn {
+                display: none;
+            }
+
+            .card:active {
+                transform: scale(0.98);
+                opacity: 0.9;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                margin-bottom: 25px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+
+            .logo {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 15px;
+            }
+
+            .cards-container {
+                gap: 12px;
+            }
+
+            .card {
+                padding: 18px 12px;
+                gap: 12px;
+            }
+
+            .card-icon {
+                width: 55px;
+                height: 55px;
+                min-width: 55px;
+                border-radius: 12px;
+            }
+
+            .card-icon i {
+                font-size: 26px;
+            }
+
+            .card-title {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Toggle Button -->
+    <button class="language-toggle" onclick="toggleLanguage()" title="تغيير اللغة / Change Language">
+        <i class="fas fa-language"></i>
+        <span id="lang-text">English</span>
+    </button>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="images/logo.png" alt="شعار مستشفى بلسمر العام" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <i class="fas fa-hospital" style="display: none;"></i>
+            </div>
+            <h1>نظام متابعة المؤشرات</h1>
+            <p>مستشفى بلسمر العام</p>
+        </div>
+
+        <div class="cards-container">
+            <div class="card employee" onclick="window.location.href='employee-login.html'">
+                <div class="card-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">بوابة الموظف</h2>
+                    <p class="card-description">
+                        لإدخال وإرسال المؤشرات الشهرية والبيانات الإحصائية
+                    </p>
+                    <a href="employee-login.html" class="btn">
+                        الدخول كموظف
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card manager" onclick="window.location.href='manager-login.html'">
+                <div class="card-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">بوابة المدير</h2>
+                    <p class="card-description">
+                        لمراقبة وإدارة المؤشرات وعرض الإحصائيات والتقارير
+                    </p>
+                    <a href="manager-login.html" class="btn">
+                        الدخول كمدير
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card forms" onclick="window.location.href='forms-login.html'">
+                <div class="card-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-title">النماذج المخصصة</h2>
+                    <p class="card-description">
+                        لإنشاء وإدارة نماذج مخصصة لأي نوع من المؤشرات (شهري، ربع سنوي، سنوي)
+                    </p>
+                    <a href="forms-login.html" class="btn">
+                        الدخول للنماذج
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language system
+        let currentLang = localStorage.getItem('language') || 'ar';
+
+        // Apply language on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            applyLanguage();
+        });
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('language', currentLang);
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            const html = document.documentElement;
+            const langButton = document.getElementById('lang-text');
+
+            if (currentLang === 'en') {
+                // Switch to English
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                langButton.textContent = 'العربية';
+
+                // Header
+                document.querySelector('.header h1').textContent = 'Indicators Tracking System';
+                document.querySelector('.header p').textContent = 'Balsamer General Hospital';
+
+                // Employee Card
+                document.querySelector('.card.employee .card-title').textContent = 'Employee Portal';
+                document.querySelector('.card.employee .card-description').textContent = 'To enter and submit monthly indicators and statistical data';
+
+                // Manager Card
+                document.querySelector('.card.manager .card-title').textContent = 'Manager Portal';
+                document.querySelector('.card.manager .card-description').textContent = 'To monitor and manage indicators, view statistics and reports';
+
+                // Forms Card
+                document.querySelector('.card.forms .card-title').textContent = 'Custom Forms';
+                document.querySelector('.card.forms .card-description').textContent = 'To create and manage custom forms for any type of indicators (monthly, quarterly, annual)';
+
+                // Update logo alt text
+                const logo = document.querySelector('.logo img');
+                if (logo) logo.setAttribute('alt', 'Balsamer General Hospital Logo');
+
+            } else {
+                // Switch to Arabic
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                langButton.textContent = 'English';
+
+                // Header
+                document.querySelector('.header h1').textContent = 'نظام متابعة المؤشرات';
+                document.querySelector('.header p').textContent = 'مستشفى بلسمر العام';
+
+                // Employee Card
+                document.querySelector('.card.employee .card-title').textContent = 'بوابة الموظف';
+                document.querySelector('.card.employee .card-description').textContent = 'لإدخال وإرسال المؤشرات الشهرية والبيانات الإحصائية';
+
+                // Manager Card
+                document.querySelector('.card.manager .card-title').textContent = 'بوابة المدير';
+                document.querySelector('.card.manager .card-description').textContent = 'لمراقبة وإدارة المؤشرات وعرض الإحصائيات والتقارير';
+
+                // Forms Card
+                document.querySelector('.card.forms .card-title').textContent = 'النماذج المخصصة';
+                document.querySelector('.card.forms .card-description').textContent = 'لإنشاء وإدارة نماذج مخصصة لأي نوع من المؤشرات (شهري، ربع سنوي، سنوي)';
+
+                // Update logo alt text
+                const logo = document.querySelector('.logo img');
+                if (logo) logo.setAttribute('alt', 'شعار مستشفى بلسمر العام');
+            }
+
+            console.log('🌐 Language changed to:', currentLang === 'ar' ? 'العربية' : 'English');
+        }
+    </script>
+</body>
+</html>

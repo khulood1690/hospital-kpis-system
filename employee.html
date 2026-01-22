@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج الموظف - مستشفى بلسمر العام</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .hospital-logo {
+            width: 60px;
+            height: 60px;
+            margin-right: 1rem;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .btn-icon:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            color: #059669;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            color: #059669;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        select, input, textarea {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.875rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-reset {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .btn-reset:hover {
+            background: #e2e8f0;
+        }
+
+        .success-message {
+            display: none;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        body.dark-mode .form-container {
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .form-title {
+            color: #10b981;
+        }
+
+        body.dark-mode .form-group label {
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode .form-group textarea {
+            background: #0f172a;
+            border-color: #334155;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .form-group input:focus,
+        body.dark-mode .form-group select:focus,
+        body.dark-mode .form-group textarea:focus {
+            border-color: #10b981;
+            background: #1e293b;
+        }
+
+        body.dark-mode .btn-primary {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+
+        body.dark-mode .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        body.dark-mode .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="header-title">
+                <img src="images/logo.png" alt="شعار المستشفى" class="hospital-logo" onerror="this.src='https://via.placeholder.com/60x60/10b981/ffffff?text=BH'">
+                <div>
+                    <h1><i class="fas fa-file-alt"></i> نموذج الموظف</h1>
+                    <p>مستشفى بلسمر العام</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="library-btn" title="مكتبة النماذج" onclick="window.location.href='forms-library.html'" style="background: rgba(255, 255, 255, 0.3);">
+                    <i class="fas fa-book"></i>
+                </button>
+                <button class="btn-icon" id="change-password-btn" title="تغيير كلمة المرور" onclick="window.location.href='change-password.html'">
+                    <i class="fas fa-key"></i>
+                </button>
+                <button class="btn-icon" id="dark-mode-toggle" title="الوضع الداكن">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="btn-icon" id="language-toggle" title="تغيير اللغة">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button class="btn-icon" id="logout-btn" title="تسجيل الخروج">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="form-container">
+            <h2 class="form-title">إدخال بيانات المؤشرات</h2>
+            
+            <form id="indicator-form">
+                <div class="form-grid">
+                    <!-- القسم -->
+                    <div class="form-group">
+                        <label for="department">
+                            <i class="fas fa-building"></i>
+                            القسم <span style="color: #ef4444;">*</span>
+                        </label>
+                        <select id="department" required>
+                            <option value="">-- اختر القسم --</option>
+                        </select>
+                    </div>
+
+                    <!-- المؤشر -->
+                    <div class="form-group">
+                        <label for="indicator">
+                            <i class="fas fa-chart-bar"></i>
+                            اسم المؤشر <span style="color: #ef4444;">*</span>
+                        </label>
+                        <select id="indicator" required>
+                            <option value="">-- اختر المؤشر --</option>
+                        </select>
+                    </div>
+
+                    <!-- الشهر -->
+                    <div class="form-group">
+                        <label for="month">
+                            <i class="fas fa-calendar-alt"></i>
+                            الشهر <span style="color: #ef4444;">*</span>
+                        </label>
+                        <select id="month" required>
+                            <option value="">-- اختر الشهر --</option>
+                            <option value="01">يناير</option>
+                            <option value="02">فبراير</option>
+                            <option value="03">مارس</option>
+                            <option value="04">أبريل</option>
+                            <option value="05">مايو</option>
+                            <option value="06">يونيو</option>
+                            <option value="07">يوليو</option>
+                            <option value="08">أغسطس</option>
+                            <option value="09">سبتمبر</option>
+                            <option value="10">أكتوبر</option>
+                            <option value="11">نوفمبر</option>
+                            <option value="12">ديسمبر</option>
+                        </select>
+                    </div>
+
+                    <!-- السنة -->
+                    <div class="form-group">
+                        <label for="year">
+                            <i class="fas fa-calendar"></i>
+                            السنة <span style="color: #ef4444;">*</span>
+                        </label>
+                        <select id="year" required></select>
+                    </div>
+
+                    <!-- اسم المستخدم الوزاري -->
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i>
+                            اسم المستخدم الوزاري <span style="color: #ef4444;">*</span>
+                        </label>
+                        <input type="text" id="username" required placeholder="username" dir="ltr" style="text-align: left;">
+                        <small style="color: #64748b; margin-top: 0.25rem; display: block;">أدخل اسم المستخدم فقط (بدون @moh.gov.sa)</small>
+                    </div>
+
+                    <!-- إرفاق الملف -->
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="file">
+                            <i class="fas fa-paperclip"></i>
+                            إرفاق الملف <span style="color: #ef4444;">*</span>
+                        </label>
+                        <input type="file" id="file" required accept="*/*" style="padding: 0.5rem;">
+                        <small style="color: #64748b; margin-top: 0.25rem; display: block;">جميع أنواع الملفات مدعومة • الحد الأقصى: 500 ميجابايت</small>
+                    </div>
+                </div>
+
+                <!-- الملاحظات -->
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="notes">
+                        <i class="fas fa-sticky-note"></i>
+                        ملاحظات (اختياري)
+                    </label>
+                    <textarea id="notes" placeholder="أضف ملاحظاتك هنا..."></textarea>
+                </div>
+
+                <!-- الأزرار -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال البيانات
+                    </button>
+                    <button type="reset" class="btn btn-reset">
+                        <i class="fas fa-undo"></i>
+                        إعادة تعيين
+                    </button>
+                </div>
+
+                <!-- رسالة النجاح -->
+                <div class="success-message" id="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    تم إرسال البيانات بنجاح!
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/initial-data.js"></script>
+    <script src="js/indicators-data.js"></script>
+    <script src="js/translations.js"></script>
+    <script>
+        console.log('🚀 بدء تهيئة صفحة الموظف');
+
+        // اللغة الحالية
+        let currentLang = document.documentElement.lang || 'ar';
+        
+        // تعريف الأشهر باللغتين
+        const employeeMonthsEn = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const employeeMonthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+        // ==================== تحميل الأقسام ====================
+        function loadDepartments() {
+            console.log('📋 بدء تحميل الأقسام...');
+            const select = document.getElementById('department');
+            
+            // استخدام DEPARTMENTS مباشرة من initial-data.js
+            const departments = typeof DEPARTMENTS !== 'undefined' ? DEPARTMENTS : [];
+            
+            console.log('🔍 فحص الأقسام:', {
+                نوع_DEPARTMENTS: typeof DEPARTMENTS,
+                عدد_الأقسام: departments.length,
+                أول_قسم: departments[0]
+            });
+            
+            select.innerHTML = currentLang === 'ar' ? '<option value="">-- اختر القسم --</option>' : '<option value="">-- Select Department --</option>';
+            
+            departments.forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept.id; // نخزن الـ ID
+                option.textContent = currentLang === 'ar' ? dept.name_ar : dept.name_en;
+                select.appendChild(option);
+            });
+            
+            // إضافة خيار "أخرى"
+            const otherOption = document.createElement('option');
+            otherOption.value = 'other';
+            otherOption.textContent = currentLang === 'ar' ? 'أخرى' : 'Other';
+            select.appendChild(otherOption);
+            
+            console.log('✅ تم تحميل', departments.length, 'قسم + خيار "أخرى"');
+        }
+
+        // ==================== تحميل السنوات ====================
+        function loadYears() {
+            const select = document.getElementById('year');
+            const currentYear = new Date().getFullYear();
+            const startYear = Math.max(2025, currentYear); // تبدأ من 2025 أو السنة الحالية أيهما أكبر
+            
+            for (let year = startYear; year <= startYear + 10; year++) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                select.appendChild(option);
+            }
+            
+            select.value = currentYear >= 2025 ? currentYear : 2025;
+        }
+
+        // ==================== تحميل المؤشرات حسب القسم ====================
+        function loadIndicators(departmentId) {
+            console.log('📊 تحميل مؤشرات القسم:', departmentId);
+            const indicatorSelect = document.getElementById('indicator');
+            indicatorSelect.innerHTML = currentLang === 'ar' ? '<option value="">-- اختر المؤشر --</option>' : '<option value="">-- Select Indicator --</option>';
+            
+            if (!departmentId || departmentId === 'other') {
+                indicatorSelect.disabled = departmentId === 'other';
+                if (departmentId === 'other') {
+                    console.log('ℹ️ القسم "أخرى" - يرجى إدخال المؤشر يدوياً');
+                }
+                return;
+            }
+            
+            indicatorSelect.disabled = false;
+            
+            // استخدام INDICATORS من initial-data.js مباشرة
+            const indicators = typeof INDICATORS !== 'undefined' ? INDICATORS : [];
+            
+            // تصفية المؤشرات حسب department_id
+            const departmentIndicators = indicators.filter(ind => ind.department_id === departmentId);
+            
+            console.log('🔍 فحص المؤشرات:', {
+                القسم_المختار: departmentId,
+                عدد_المؤشرات_الكلي: indicators.length,
+                عدد_مؤشرات_القسم: departmentIndicators.length
+            });
+            
+            if (departmentIndicators.length > 0) {
+                console.log('✅ وجد', departmentIndicators.length, 'مؤشر للقسم');
+                departmentIndicators.forEach(indicator => {
+                    const option = document.createElement('option');
+                    option.value = indicator.name_ar; // نستخدم الاسم العربي كقيمة
+                    option.textContent = currentLang === 'ar' ? indicator.name_ar : indicator.name_en;
+                    option.dataset.frequency = currentLang === 'ar' ? indicator.frequency_ar : indicator.frequency_en;
+                    indicatorSelect.appendChild(option);
+                });
+            } else {
+                console.warn('⚠️ لم يتم العثور على مؤشرات للقسم:', departmentId);
+                const noIndicators = document.createElement('option');
+                noIndicators.value = '';
+                noIndicators.textContent = currentLang === 'ar' ? 'لا توجد مؤشرات متاحة' : 'No indicators available';
+                noIndicators.disabled = true;
+                indicatorSelect.appendChild(noIndicators);
+            }
+        }
+        
+        // ربط تغيير القسم بتحميل المؤشرات
+        document.getElementById('department').addEventListener('change', function() {
+            loadIndicators(this.value);
+        });
+
+        // ==================== إرسال النموذج ====================
+        document.getElementById('indicator-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert(currentLang === 'ar' ? 'الرجاء إرفاق ملف' : 'Please attach a file');
+                return;
+            }
+            
+            // التحقق من حجم الملف (500 MB)
+            const maxSize = 500 * 1024 * 1024; // 500 MB
+            if (file.size > maxSize) {
+                alert(currentLang === 'ar' ? 'حجم الملف يتجاوز الحد الأقصى المسموح (500 ميجابايت)' : 'File size exceeds the maximum allowed (500 MB)');
+                return;
+            }
+            
+            // إظهار رسالة التحميل
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + (currentLang === 'ar' ? 'جاري الحفظ...' : 'Saving...');
+            
+            try {
+                // قراءة الملف كـ Data URL
+                const fileData = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+                
+                const data = {
+                    id: Date.now().toString(),
+                    department: document.getElementById('department').selectedOptions[0].text, // ✅ حفظ اسم القسم بدلاً من الكود
+                    departmentCode: document.getElementById('department').value, // حفظ الكود للمرجعية
+                    indicator: document.getElementById('indicator').value,
+                    month: document.getElementById('month').value,
+                    year: document.getElementById('year').value,
+                    ministerialUsername: document.getElementById('username').value,
+                    fileName: file.name,
+                    fileSize: (file.size / (1024 * 1024)).toFixed(2) + ' MB',
+                    fileType: file.type || 'غير محدد',
+                    fileData: fileData, // حفظ بيانات الملف
+                    filledFileUrl: fileData, // للتوافق
+                    notes: document.getElementById('notes').value,
+                    createdAt: new Date().toISOString(),
+                    status: 'sent'
+                };
+                
+                // حفظ البيانات في مكانين للتوافق
+                // 1. حفظ في indicators (للمدير)
+                let indicators = JSON.parse(localStorage.getItem('indicators') || '[]');
+                indicators.push(data);
+                localStorage.setItem('indicators', JSON.stringify(indicators));
+                
+                // 2. حفظ في FILLED_FORMS (للنماذج المعبأة) مع الملف
+                const filledFormData = {
+                    id: data.id,
+                    formName: data.indicator,
+                    ministerialUsername: data.ministerialUsername,
+                    month: data.month,
+                    year: data.year,
+                    frequency: 'monthly',
+                    department: data.department,
+                    fileName: data.fileName,
+                    fileSize: data.fileSize,
+                    fileType: data.fileType,
+                    fileData: fileData, // حفظ بيانات الملف
+                    filledFileUrl: fileData, // للتوافق
+                    notes: data.notes,
+                    filledDate: data.createdAt,
+                    status: 'completed'
+                };
+                
+                let filledForms = JSON.parse(localStorage.getItem('FILLED_FORMS') || '[]');
+                filledForms.push(filledFormData);
+                localStorage.setItem('FILLED_FORMS', JSON.stringify(filledForms));
+                
+                // إظهار رسالة النجاح
+                const successMsg = document.getElementById('success-message');
+                successMsg.innerHTML = currentLang === 'ar' ? '<i class="fas fa-check-circle"></i> تم إرسال البيانات بنجاح!' : '<i class="fas fa-check-circle"></i> Data submitted successfully!';
+                successMsg.classList.add('show');
+                
+                // إعادة تفعيل الزر
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                
+                // إعادة تعيين النموذج
+                this.reset();
+                loadYears(); // إعادة تعيين السنة
+                // إعادة تعيين المؤشر
+                const indicatorSelect = document.getElementById('indicator');
+                indicatorSelect.innerHTML = currentLang === 'ar' ? '<option value="">ــ اختر المؤشر ــ</option>' : '<option value="">-- Select Indicator --</option>';
+                indicatorSelect.disabled = false;
+                
+                // إخفاء الرسالة بعد 3 ثواني
+                setTimeout(() => {
+                    successMsg.classList.remove('show');
+                }, 3000);
+                
+                console.log('✅ تم حفظ المؤشر مع الملف:', data);
+                
+            } catch (error) {
+                console.error('❌ خطأ في حفظ الملف:', error);
+                alert(currentLang === 'ar' ? 'حدث خطأ أثناء حفظ الملف. الرجاء المحاولة مرة أخرى.' : 'An error occurred while saving the file. Please try again.');
+                
+                // إعادة تفعيل الزر
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+
+        // ==================== نظام الترجمة ====================
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            // حفظ اللغة في localStorage
+            localStorage.setItem('employeeLanguage', currentLang);
+            
+            // تحديث النصوص
+            if (currentLang === 'en') {
+                document.querySelector('.header-title h1').innerHTML = '<i class="fas fa-file-alt"></i> Employee Form';
+                document.querySelector('.header-title p').textContent = 'Balsamer General Hospital';
+                document.querySelector('.form-title').textContent = 'Indicators Data Entry';
+                
+                // Labels
+                document.querySelector('label[for="department"]').innerHTML = '<i class="fas fa-building"></i> Department <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="indicator"]').innerHTML = '<i class="fas fa-chart-bar"></i> Indicator <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="month"]').innerHTML = '<i class="fas fa-calendar-alt"></i> Month <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="year"]').innerHTML = '<i class="fas fa-calendar"></i> Year <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="username"]').innerHTML = '<i class="fas fa-user"></i> Ministerial Username <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="file"]').innerHTML = '<i class="fas fa-paperclip"></i> Attach File <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="notes"]').innerHTML = '<i class="fas fa-sticky-note"></i> Notes (Optional)';
+                
+                // Buttons
+                document.querySelector('.btn-submit').innerHTML = '<i class="fas fa-paper-plane"></i> Submit Data';
+                document.querySelector('.btn-reset').innerHTML = '<i class="fas fa-undo"></i> Reset';
+                
+                // Tooltips
+                document.getElementById('language-toggle').title = 'Change Language';
+                document.getElementById('logout-btn').title = 'Logout';
+                
+                // Placeholders
+                document.getElementById('username').placeholder = 'username';
+                document.getElementById('notes').placeholder = 'Add your notes here...';
+                
+                // Months
+                const monthSelect = document.getElementById('month');
+                monthSelect.innerHTML = '<option value="">-- Select Month --</option>';
+                employeeMonthsEn.forEach((month, index) => {
+                    const option = document.createElement('option');
+                    option.value = String(index + 1).padStart(2, '0');
+                    option.textContent = month;
+                    monthSelect.appendChild(option);
+                });
+                
+            } else {
+                document.querySelector('.header-title h1').innerHTML = '<i class="fas fa-file-alt"></i> نموذج الموظف';
+                document.querySelector('.header-title p').textContent = 'مستشفى بلسمر العام';
+                document.querySelector('.form-title').textContent = 'إدخال بيانات المؤشرات';
+                
+                // Labels
+                document.querySelector('label[for="department"]').innerHTML = '<i class="fas fa-building"></i> القسم <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="indicator"]').innerHTML = '<i class="fas fa-chart-bar"></i> المؤشر <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="month"]').innerHTML = '<i class="fas fa-calendar-alt"></i> الشهر <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="year"]').innerHTML = '<i class="fas fa-calendar"></i> السنة <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="username"]').innerHTML = '<i class="fas fa-user"></i> اسم المستخدم الوزاري <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="file"]').innerHTML = '<i class="fas fa-paperclip"></i> إرفاق الملف <span style="color: #ef4444;">*</span>';
+                document.querySelector('label[for="notes"]').innerHTML = '<i class="fas fa-sticky-note"></i> ملاحظات (اختياري)';
+                
+                // Buttons
+                document.querySelector('.btn-submit').innerHTML = '<i class="fas fa-paper-plane"></i> إرسال البيانات';
+                document.querySelector('.btn-reset').innerHTML = '<i class="fas fa-undo"></i> إعادة تعيين';
+                
+                // Tooltips
+                document.getElementById('language-toggle').title = 'تغيير اللغة';
+                document.getElementById('logout-btn').title = 'تسجيل الخروج';
+                
+                // Placeholders
+                document.getElementById('username').placeholder = 'username';
+                document.getElementById('notes').placeholder = 'أضف ملاحظاتك هنا...';
+                
+                // Months
+                const monthSelect = document.getElementById('month');
+                monthSelect.innerHTML = '<option value="">-- اختر الشهر --</option>';
+                employeeMonthsAr.forEach((month, index) => {
+                    const option = document.createElement('option');
+                    option.value = String(index + 1).padStart(2, '0');
+                    option.textContent = month;
+                    monthSelect.appendChild(option);
+                });
+            }
+            
+            // إعادة تحميل الأقسام
+            loadDepartments();
+            document.getElementById('indicator').value = '';
+        }
+        
+        document.getElementById('language-toggle').addEventListener('click', toggleLanguage);
+        
+        // ==================== تسجيل الخروج ====================
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            const confirmMsg = currentLang === 'ar' ? 'هل أنت متأكد من تسجيل الخروج؟' : 'Are you sure you want to logout?';
+            if (confirm(confirmMsg)) {
+                sessionStorage.clear();
+                localStorage.removeItem('employeeSession');
+                window.location.href = 'index.html';
+            }
+        });
+
+        // ==================== الوضع الداكن ====================
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('employeeDarkMode', isDark ? 'true' : 'false');
+            
+            const icon = document.querySelector('#dark-mode-toggle i');
+            icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            
+            const title = isDark 
+                ? (currentLang === 'ar' ? 'الوضع الفاتح' : 'Light Mode')
+                : (currentLang === 'ar' ? 'الوضع الداكن' : 'Dark Mode');
+            document.getElementById('dark-mode-toggle').title = title;
+        }
+
+        function loadDarkMode() {
+            const isDark = localStorage.getItem('employeeDarkMode') === 'true';
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                const icon = document.querySelector('#dark-mode-toggle i');
+                if (icon) icon.className = 'fas fa-sun';
+            }
+        }
+
+        document.getElementById('dark-mode-toggle').addEventListener('click', toggleDarkMode);
+
+        // ==================== التهيئة ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // التحقق من تسجيل الدخول
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const userRole = sessionStorage.getItem('userRole');
+            
+            if (isLoggedIn !== 'true' || userRole !== 'employee') {
+                console.log('⚠️ غير مسجل دخول - التوجيه لصفحة الدخول');
+                window.location.href = 'employee-login.html';
+                return;
+            }
+            
+            console.log('✅ تم التحقق من تسجيل الدخول');
+            
+            // تحميل اللغة المحفوظة أولاً
+            const savedLang = localStorage.getItem('employeeLanguage');
+            if (savedLang) {
+                currentLang = savedLang;
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            }
+            
+            loadDarkMode();
+            loadDepartments();
+            loadYears();
+            
+            // 🌐 تفعيل المزامنة التلقائية مع السيرفر
+            if (typeof ServerStorage !== 'undefined') {
+                console.log('🌐 تفعيل المزامنة التلقائية مع السيرفر...');
+                // مزامنة أولية
+                ServerStorage.syncFromServer().then(() => {
+                    console.log('✅ تمت المزامنة الأولية من السيرفر');
+                }).catch(err => {
+                    console.log('⚠️ لم يتم الاتصال بالسيرفر، استخدام البيانات المحلية');
+                });
+                
+                // تفعيل المزامنة التلقائية كل 5 دقائق
+                ServerStorage.enableAutoSync(5);
+            }
+            
+            console.log('✅ تم تهيئة الصفحة بنجاح');
+        });
+    </script>
+    
+    <!-- تحميل نظام حفظ البيانات على السيرفر -->
+    <script src="js/server-storage.js"></script>
+</body>
+</html>

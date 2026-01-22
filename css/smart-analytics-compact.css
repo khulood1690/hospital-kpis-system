@@ -1,0 +1,230 @@
+/* ====================================
+   Smart Analytics - Ultra Compact & Elegant
+   تحليلات ذكية - مدمجة وأنيقة للغاية
+   ==================================== */
+
+.analytics-section {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+.analytics-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.analytics-header h3 {
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.analytics-header i {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* Ultra Compact Grid - 4 items in one row */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Minimalist Elegant Card Design - Like Simple Stats */
+.analytics-card {
+    background: white;
+    padding: 14px 16px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.25s ease;
+}
+
+.analytics-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Minimalist Icon - Small Circle with Subtle Colors */
+.analytics-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* Elegant Icon Colors - Calm and Professional */
+.analytics-icon {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.analytics-icon.warning {
+    background: #fef9e7;
+    color: #f59e0b;
+}
+
+.analytics-icon.success {
+    background: #ecfdf5;
+    color: #10b981;
+}
+
+.analytics-icon.info {
+    background: #f0f9ff;
+    color: #0ea5e9;
+}
+
+/* Minimalist Content - Clean and Compact */
+.analytics-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.analytics-content h4 {
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.analytics-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1;
+}
+
+.analytics-content small {
+    font-size: 9px;
+    color: #94a3b8;
+    display: block;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .analytics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .analytics-grid {
+        gap: 8px;
+    }
+    
+    .analytics-card {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+    
+    .analytics-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+    
+    .analytics-value {
+        font-size: 18px;
+    }
+    
+    .analytics-content h4 {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .analytics-card {
+        padding: 12px;
+    }
+}
+
+/* Dark Mode Support */
+body.dark-mode .analytics-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .analytics-card:hover {
+    background: #334155;
+    border-color: #475569;
+}
+
+body.dark-mode .analytics-value {
+    color: #f1f5f9;
+}
+
+body.dark-mode .analytics-content h4 {
+    color: #94a3b8;
+}
+
+/* Smooth Animation - Subtle and Professional */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.analytics-card {
+    animation: fadeInSlide 0.3s ease;
+}
+
+.analytics-card:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.analytics-card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.analytics-card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.analytics-card:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+/* Value Number Highlight on Hover */
+.analytics-card:hover .analytics-value {
+    color: #3b82f6;
+    transition: color 0.25s ease;
+}
+
+.analytics-card:hover .analytics-icon {
+    transform: scale(1.08);
+    transition: transform 0.25s ease;
+}
